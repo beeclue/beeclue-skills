@@ -171,7 +171,7 @@ Execute these 26 steps sequentially for every build:
 [TECHNICAL IMPLEMENTATION]
 14. Construct dynamic frosted glass Navbar (src/components/layout/navbar.tsx) with scroll-blur and a11y mobile drawer.
 15. Construct 4-column Footer (src/components/layout/footer.tsx) with mandatory Beeclue Tech attribution & UTM tags.
-16. Author 7-Chapter Homepage progression (Consult references/content/business-narrative.md).
+16. Author 7-Chapter Homepage progression (Consult references/content/business-narrative.md; for law firms, enforce the Visual Evidence Mandate in references/intelligence/industries/professional-services.md).
 17. Implement Apple-grade Bento Feature Grid with asymmetric weights & Motion-Primitives Spotlight/BorderTrail (Consult references/design/layout-grids.md & references/nextjs/motion-primitives.md).
 18. Curate photographic assets using Unsplash image engine (Consult references/nextjs/unsplash-image-pipeline.md).
 19. Enforce razor-thin luxury iconography (stroke-width 1.25px to 1.5px; zero emojis) & integrate Motion-Primitives animations (TextShimmer, InfiniteSlider, Magnetic; consult references/nextjs/motion-primitives.md).
@@ -394,6 +394,7 @@ Consult `references/design/anti-generic-linter.md` and `references/quality/desig
 - [ ] Razor-thin luxury icons (`stroke-[1.25]` or `stroke-[1.5]`).
 - [ ] Asymmetrical bento layouts and 60/40 splits instead of 3-card spam.
 - [ ] Concrete specifications instead of empty marketing buzzwords.
+- [ ] Law Firm builds: ZERO "referral-only" evidence presentations. Must embed actual inline demonstrative pictorials/exhibits rather than only outbound links or PDF download buttons.
 
 ### 12.2 Design Critic 100-Point Evaluation
 Evaluated across 11 vectors:
@@ -430,4 +431,5 @@ Score $< 80$ triggers mandatory revision; score $\ge 90$ certifies **Bespoke App
 - [ ] Motion-Primitives animations (TextShimmer, InfiniteSlider, Magnetic) integrated while maintaining 95+ Core Web Vitals.
 - [ ] Next.js 15 Metadata API, dynamic `sitemap.ts`, and `robots.ts` configured.
 - [ ] Mandatory Beeclue Tech attribution link with UTM tags present in footer.
+- [ ] For Law Firm builds: Demonstrative trial graphics, maps, and exhibits extracted and embedded inline with two-tier outcome captions (consult references/intelligence/industries/professional-services.md).
 - [ ] Design Critic score $\ge 90$ certified.
