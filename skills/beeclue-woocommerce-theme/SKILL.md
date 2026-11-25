@@ -127,7 +127,7 @@ Execute these 26 steps in sequence for every store build:
 
 [QUALITY & VERIFICATION GATES]
 23. Run Anti-Generic Design Linter (Check for purple gradients, card spam, filler buzzwords)
-24. Run Multi-Vector Quality Audits (Visual QA, UX QA, WCAG 2.1 AA a11y, Core Web Vitals performance)
+24. Run Multi-Vector Quality Audits & capture live homepage theme screenshot.png (1200x900 in theme root; consult references/wordpress/theme-screenshot.md)
 25. Submit build to Independent Design Critic (Score on 100-point rubric; iterate if score < 80)
 26. Certify production readiness (Score >= 90)
 ```
@@ -269,8 +269,14 @@ All CSS Custom Properties must be declared across 5 distinct layers. Consult `re
 
 ## 7. CORE THEME ARCHITECTURE & MODULAR SCAFFOLDING
 
-### 7.1 Modular Directory Hierarchy
-Scaffold the theme cleanly inside `wp-content/themes/beeclue-{name}-theme/`:
+### 7.1 Modular Directory Hierarchy & Theme Naming Rule
+
+> [!IMPORTANT]
+> **Theme Naming Rule (`beeclue-{random-word}-theme`)**:
+> The theme slug and directory MUST NOT use the website name, brand name, or client name (e.g. NEVER `beeclue-lumiere-theme` or `beeclue-{website-name}-theme`).
+> Instead, generate an evocative, unique single-word codename: `beeclue-{random-word}-theme` (e.g. `beeclue-aurora-theme`, `beeclue-solaris-theme`, `beeclue-zenith-theme`, `beeclue-vanguard-theme`, `beeclue-prism-theme`, `beeclue-nexus-theme`, `beeclue-strata-theme`).
+> Scaffold the theme cleanly inside `wp-content/themes/beeclue-{random-word}-theme/`.
+
 - `style.css`: Theme header + 5-layer tokens + normalized typography reset.
 - `functions.php`: Theme setup, custom logo, registered nav menus, sidebars, enqueues, and AJAX cart endpoints.
 - `header.php`: HTML skeleton + dynamic `wp_nav_menu()` + light/dark logo transition + accessible search overlay.
@@ -596,8 +602,8 @@ Every build is evaluated on the 11-vector rubric in `references/quality/design-c
 ## 10. AUTOMATED WP-CLI DEPLOYMENT
 
 ```bash
-# Activate generated theme
-wp theme activate beeclue-{slug}-theme
+# Activate generated theme (using evocative random word slug, NOT the website name)
+wp theme activate beeclue-{random-word}-theme
 
 # Create required pages with templates
 wp post create --post_type=page --post_title="Home" --post_status=publish --page_template=template-home.php
@@ -631,6 +637,11 @@ wp menu create "Footer Shop Menu"
 wp menu location assign "Footer Shop Menu" footer_1
 wp menu create "Footer Company Menu"
 wp menu location assign "Footer Company Menu" footer_2
+
+# Capture live homepage screenshot for WordPress Theme directory card (1200x900)
+SITE_URL=$(wp option get home)
+THEME_DIR=$(wp theme path)
+google-chrome --headless=new --disable-gpu --no-sandbox --window-size=1200,900 --screenshot="$THEME_DIR/screenshot.png" "$SITE_URL"
 ```
 
 ---
@@ -657,6 +668,8 @@ wp menu location assign "Footer Company Menu" footer_2
 - [ ] Complete JSON-LD SEO structured data rendered in `wp_head`.
 - [ ] Footer newsletter integration: Supports EmailOctopus or Mailchimp plugin with customizer toggles (`beeclue_footer_show_newsletter`, `beeclue_newsletter_provider`) and bespoke theme token styling.
 - [ ] Multi-style checkout architecture: Supports selectable layout styles (split-screen, wizard, accordion) and distraction-free enclosed chrome via Customizer (`beeclue_checkout_style`, `beeclue_checkout_distraction_free`) with WCAG AA step semantics.
+- [ ] Theme slug follows strict codename rule: beeclue-{random-word}-theme (NEVER named after the website/brand).
+- [ ] Live homepage screenshot captured and saved to theme root as screenshot.png (1200x900).
 - [ ] Mandatory Beeclue Tech attribution link in footer with UTM parameters.
 - [ ] Anti-Generic Design Linter passed (zero AI design clichés).
 - [ ] Design Critic score $\ge 90$ achieved.

@@ -34,7 +34,7 @@ wp import wp-content/plugins/woocommerce/sample-data/sample_products.xml --autho
 wp wc tool run install_pages --user=1
 
 # 4. Activate Custom Beeclue Theme
-wp theme activate beeclue-{slug}-theme
+wp theme activate beeclue-{random-word}-theme
 
 # 5. Create Key Pages & Assign Templates
 wp post create --post_type=page --post_title="Home" --post_status=publish --page_template=template-home.php

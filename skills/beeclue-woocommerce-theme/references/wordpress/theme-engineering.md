@@ -4,10 +4,15 @@ BeeClue themes are constructed like modern component-driven software application
 
 ---
 
-## 1. Modular Directory Structure
+## 1. Modular Directory Structure & Theme Naming
+
+> [!IMPORTANT]
+> **Theme Naming Rule (`beeclue-{random-word}-theme`)**:
+> The theme slug and directory MUST NOT use the website name, brand name, or client name (e.g. NEVER `beeclue-lumiere-theme`).
+> Instead, generate an evocative, unique single-word codename: `beeclue-{random-word}-theme` (e.g. `beeclue-aurora-theme`, `beeclue-solaris-theme`, `beeclue-zenith-theme`, `beeclue-vanguard-theme`, `beeclue-prism-theme`).
 
 ```
-wp-content/themes/beeclue-{name}-theme/
+wp-content/themes/beeclue-{random-word}-theme/
 ├── style.css                      # Theme header + 5-layer design tokens + reset
 ├── functions.php                  # Enqueues, setup, WC hooks, nav menus, sidebars, AJAX handlers
 ├── header.php                     # HTML skeleton + dynamic wp_nav_menu + overlay loaders

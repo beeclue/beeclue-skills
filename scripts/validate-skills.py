@@ -56,6 +56,7 @@ def validate_woocommerce_theme():
             "design/image-direction.md", "design/motion-personality.md", "design/anti-generic-linter.md",
             "commerce/strategy.md", "commerce/product-discovery.md", "commerce/cart-checkout.md",
             "wordpress/wp-architecture.md", "wordpress/theme-engineering.md", "wordpress/woocommerce-api.md",
+            "wordpress/theme-screenshot.md",
             "quality/visual-qa.md", "quality/a11y-wcag.md", "quality/performance-cwv.md",
             "quality/seo-schema.md", "quality/design-critic.md",
             "content/brand-copy.md", "content/content-strategy.md",
@@ -367,6 +368,150 @@ def validate_funnel_audit():
     print("  ✓ Strict code freeze, approval protocol, and 100-point FHI verified.")
 
 
+def validate_seo_rank_gap():
+    print("\n-------------------------------------------------------------")
+    print("Validating skill: beeclue-seo-rank-gap")
+    print("-------------------------------------------------------------")
+    skill_dir = os.path.join(SKILLS_ROOT, "beeclue-seo-rank-gap")
+    skill_md = os.path.join(skill_dir, "SKILL.md")
+    references_dir = os.path.join(skill_dir, "references")
+
+    # 1. Frontmatter
+    print("[TEST 1/4] Validating SKILL.md frontmatter...")
+    assert os.path.exists(skill_md), f"SKILL.md missing at {skill_md}"
+    with open(skill_md, "r", encoding="utf-8") as f:
+        content = f.read()
+
+    assert content.startswith("---"), "SKILL.md must start with YAML frontmatter delimiter '---'"
+    parts = content.split("---", 2)
+    assert len(parts) >= 3, "Invalid frontmatter structure"
+    frontmatter = parts[1]
+    assert "name: beeclue-seo-rank-gap" in frontmatter, "Missing name: beeclue-seo-rank-gap"
+    assert "description:" in frontmatter, "Missing description in frontmatter"
+    assert "seo" in frontmatter.lower(), "Missing core trigger phrase in frontmatter"
+    print("  ✓ SKILL.md frontmatter is valid.")
+
+    # 2. Reference files
+    print("[TEST 2/4] Validating modular references hierarchy...")
+    expected_files = [
+        "audit-checklist.md",
+        "plan-template.md",
+        "recheck-guide.md"
+    ]
+    for rel_path in expected_files:
+        full_path = os.path.join(references_dir, rel_path)
+        assert os.path.isfile(full_path), f"Missing expected reference file: {rel_path}"
+        size = os.path.getsize(full_path)
+        assert size > 200, f"File {rel_path} appears empty or truncated ({size} bytes)"
+    print(f"  ✓ All {len(expected_files)} modular reference files exist and are populated.")
+
+    # 3. Relative markdown links
+    print("[TEST 3/4] Auditing relative markdown links in SKILL.md...")
+    links = re.findall(r'references/([a-zA-Z0-9_\-/\.]+)', content)
+    checked = 0
+    for link in links:
+        clean_link = link.rstrip(").,")
+        target = os.path.join(references_dir, clean_link)
+        assert os.path.exists(target), f"Broken reference link in SKILL.md: references/{clean_link}"
+        checked += 1
+    print(f"  ✓ Verified {checked} internal reference links in SKILL.md.")
+
+    # 4. Critical rules check
+    print("[TEST 4/4] Verifying evidence-based tagging & GSC protocol...")
+    assert "[Observed]" in content
+    assert "[GSC]" in content
+    assert "[Estimated]" in content
+    assert "Re-Check Mode" in content or "Re-check mode" in content
+    print("  ✓ Evidence tags, GSC prerequisite, and Re-check protocol verified.")
+
+
+def validate_elementor_commerce():
+    print("\n-------------------------------------------------------------")
+    print("Validating skill: beeclue-elementor-commerce")
+    print("-------------------------------------------------------------")
+    skill_dir = os.path.join(SKILLS_ROOT, "beeclue-elementor-commerce")
+    skill_md = os.path.join(skill_dir, "SKILL.md")
+    references_dir = os.path.join(skill_dir, "references")
+    eval_dir = os.path.join(skill_dir, "eval")
+
+    # 1. Frontmatter
+    print("[TEST 1/5] Validating SKILL.md frontmatter...")
+    assert os.path.exists(skill_md), f"SKILL.md missing at {skill_md}"
+    with open(skill_md, "r", encoding="utf-8") as f:
+        content = f.read()
+
+    assert content.startswith("---"), "SKILL.md must start with YAML frontmatter delimiter '---'"
+    parts = content.split("---", 2)
+    assert len(parts) >= 3, "Invalid frontmatter structure"
+    frontmatter = parts[1]
+    assert "name: beeclue-elementor-commerce" in frontmatter, "Missing name: beeclue-elementor-commerce"
+    assert "description:" in frontmatter, "Missing description in frontmatter"
+    assert "create elementor theme" in frontmatter, "Missing trigger phrase 'create elementor theme'"
+    assert "free elementor" in frontmatter.lower(), "Missing 'free elementor' in frontmatter"
+    print("  ✓ SKILL.md frontmatter is valid.")
+
+    # 2. Reference files
+    print("[TEST 2/5] Validating modular references hierarchy...")
+    expected_files = [
+        "elementor/free-elementor-architecture.md",
+        "elementor/widget-engineering.md",
+        "elementor/template-seeding-wpcli.md",
+        "elementor/kit-token-sync.md",
+        "elementor/dynamic-shortcodes.md",
+        "elementor/woocommerce-hooks-injection.md",
+        "elementor/performance-experiments.md",
+        "elementor/bundled-templates.md",
+        "elementor/theme-screenshot.md",
+        "design/superclass-tokens.md",
+        "design/archetypes-library.md",
+        "design/anti-generic-linter.md",
+        "commerce/cart-checkout.md",
+        "quality/design-critic.md"
+    ]
+    for rel_path in expected_files:
+        full_path = os.path.join(references_dir, rel_path)
+        assert os.path.isfile(full_path), f"Missing expected reference file: {rel_path}"
+        size = os.path.getsize(full_path)
+        assert size > 200, f"File {rel_path} appears empty or truncated ({size} bytes)"
+    print(f"  ✓ All {len(expected_files)} modular reference files exist and are populated.")
+
+    # 3. CSS Tokens Syntax
+    print("[TEST 3/5] Validating CSS token syntax...")
+    tokens_file = os.path.join(references_dir, "design", "superclass-tokens.md")
+    with open(tokens_file, "r", encoding="utf-8") as f:
+        text = f.read()
+    css_blocks = re.findall(r'```css(.*?)```', text, re.DOTALL)
+    assert css_blocks, "No CSS blocks found in superclass-tokens.md"
+    invalid_pattern = re.compile(r'\b\d+(\.\d+)?\s+(rem|px|ms|em|vw|vh|%)\b')
+    for block in css_blocks:
+        matches = invalid_pattern.findall(block)
+        assert not matches, f"Found invalid CSS token syntax with spaces: {matches}"
+    print("  ✓ Strict CSS unit formatting validated.")
+
+    # 4. Evaluation Scenarios
+    print("[TEST 4/5] Validating Evaluation Scenarios...")
+    eval_files = [
+        "scenarios/luxury-watch-flagship.md",
+        "scenarios/artisanal-home-goods.md"
+    ]
+    for ef in eval_files:
+        full_path = os.path.join(eval_dir, ef)
+        assert os.path.isfile(full_path), f"Missing evaluation scenario: {ef}"
+        assert os.path.getsize(full_path) > 200, f"Evaluation scenario {ef} is empty"
+    print(f"  ✓ All {len(eval_files)} evaluation scenarios validated.")
+
+    # 5. Relative markdown links
+    print("[TEST 5/5] Auditing relative markdown links in SKILL.md...")
+    links = re.findall(r'references/([a-zA-Z0-9_\-/\.]+)', content)
+    checked = 0
+    for link in links:
+        clean_link = link.rstrip(").,")
+        target = os.path.join(references_dir, clean_link)
+        assert os.path.exists(target), f"Broken reference link in SKILL.md: references/{clean_link}"
+        checked += 1
+    print(f"  ✓ Verified {checked} internal reference links in SKILL.md.")
+
+
 def main():
     print("═══════════════════════════════════════════════════════════════")
     print("Beeclue Skills — Automated Verification Suite")
@@ -376,6 +521,8 @@ def main():
         validate_next_theme()
         validate_shopify_theme()
         validate_funnel_audit()
+        validate_seo_rank_gap()
+        validate_elementor_commerce()
         print("\n═══════════════════════════════════════════════════════════════")
         print("ALL TESTS PASSED: All Beeclue Skills are Certified!")
         print("═══════════════════════════════════════════════════════════════")
