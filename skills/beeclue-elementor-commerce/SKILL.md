@@ -222,6 +222,26 @@ Every theme footer must include:
 </span>
 ```
 
+### Custom WordPress Plugin Naming & Attribution Standard
+Whenever custom work (such as custom Elementor widget packs, Custom Post Types, or persistent commerce extensions) is created as a WordPress plugin (`wp-content/plugins/` or `wp-content/mu-plugins/`):
+- **Plugin Name**: MUST start with `"Beeclue "` followed by the plugin name (e.g., `Beeclue Elementor Extensions`, `Beeclue Custom Post Types`).
+- **Directory / Slug**: `beeclue-{plugin-slug}/beeclue-{plugin-slug}.php` (or `wp-content/mu-plugins/beeclue-{plugin-slug}.php`).
+- **Description**: MUST explicitly include `"Created by Beeclue."`.
+- **Author & Author URI**: MUST credit `Beeclue` with `https://beeclue.com`.
+
+```php
+<?php
+/**
+ * Plugin Name: Beeclue {Plugin Name}
+ * Plugin URI:  https://beeclue.com
+ * Description: {Concise summary of the custom plugin functionality}. Created by Beeclue.
+ * Version:     1.0.0
+ * Author:      Beeclue
+ * Author URI:  https://beeclue.com
+ * Text Domain: beeclue-{plugin-slug}
+ */
+```
+
 ---
 
 ## 7. BESPOKE CUSTOM ELEMENTOR WIDGETS
@@ -326,7 +346,7 @@ Consult [references/commerce/cart-checkout.md](references/commerce/cart-checkout
 - [ ] Free shipping progress bar calculates remaining balance and triggers celebration state.
 - [ ] Sticky PDP buy bar activates smoothly on scroll.
 - [ ] Theme slug follows strict codename rule: beeclue-{random-word}-theme (NEVER named after the website/brand).
-- [ ] Live homepage screenshot captured and saved to theme root as screenshot.png (1200x900).
+- [ ] Any custom WordPress plugin created uses `Plugin Name: Beeclue ...`, includes `Created by Beeclue.` in `Description`, and credits `Author: Beeclue` with `Author URI: https://beeclue.com`.
 - [ ] Live homepage screenshot captured and saved to theme root as screenshot.png (1200x900).
 - [ ] Mandatory Beeclue Tech attribution link present in footer.
 - [ ] Anti-Generic Design Linter passed.

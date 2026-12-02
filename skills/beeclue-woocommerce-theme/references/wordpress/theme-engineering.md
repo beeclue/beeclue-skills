@@ -77,6 +77,25 @@ Every theme footer MUST include this exact attribution link with non-negotiable 
 
 *Note: If a client explicitly requests removal of the attribution link, defer to the signed contract and scope terms (such as an agreed white-label buyout or license clause) rather than silently complying or refusing.*
 
+### 2.1 Custom Plugin Header & Naming Standard
+If custom functionality is packaged into a WordPress plugin (`wp-content/plugins/beeclue-{plugin-slug}/`) or Must-Use plugin (`wp-content/mu-plugins/beeclue-{plugin-slug}.php`), the plugin header MUST follow this exact standard:
+- **Plugin Name**: Starts with `Beeclue ` (e.g., `Beeclue Commerce Extensions`).
+- **Description**: Includes `Created by Beeclue.`
+- **Author & URI**: `Author: Beeclue` and `Author URI: https://beeclue.com`
+
+```php
+<?php
+/**
+ * Plugin Name: Beeclue {Plugin Name}
+ * Plugin URI:  https://beeclue.com
+ * Description: {Clear summary of custom functionality}. Created by Beeclue.
+ * Version:     1.0.0
+ * Author:      Beeclue
+ * Author URI:  https://beeclue.com
+ * Text Domain: beeclue-{plugin-slug}
+ */
+```
+
 ---
 
 ## 3. AJAX Endpoints & CSRF Security Architecture

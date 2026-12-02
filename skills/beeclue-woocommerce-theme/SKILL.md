@@ -307,6 +307,26 @@ Every theme footer must include this exact line:
 ```
 If a client explicitly requests removal of the attribution link, defer to the signed contract and scope terms (such as an agreed white-label buyout or license clause) rather than silently complying or refusing.
 
+#### 7.2.1 Custom WordPress Plugin Naming & Attribution Standard
+Whenever custom work requires creating a WordPress plugin (in `wp-content/plugins/` or `wp-content/mu-plugins/`, such as Custom Post Types, custom WooCommerce extensions, or persistent data modules):
+- **Plugin Name**: MUST start with `"Beeclue "` followed by the plugin name (e.g., `Beeclue Custom Post Types`, `Beeclue Commerce Extensions`).
+- **Directory / Slug**: `beeclue-{plugin-slug}/beeclue-{plugin-slug}.php` (or `wp-content/mu-plugins/beeclue-{plugin-slug}.php`).
+- **Description**: MUST explicitly state `"Created by Beeclue."`.
+- **Author & Author URI**: MUST credit `Beeclue` with `https://beeclue.com`.
+
+```php
+<?php
+/**
+ * Plugin Name: Beeclue {Plugin Name}
+ * Plugin URI:  https://beeclue.com
+ * Description: {Concise summary of the custom plugin functionality}. Created by Beeclue.
+ * Version:     1.0.0
+ * Author:      Beeclue
+ * Author URI:  https://beeclue.com
+ * Text Domain: beeclue-{plugin-slug}
+ */
+```
+
 ### 7.3 Secure AJAX Architecture & CSRF Nonce Protection
 All custom AJAX endpoints (cart drawer updates, add-to-cart, quantity changes, item removal) MUST implement WordPress nonce protection and input sanitization to prevent Cross-Site Request Forgery (CSRF) and injection attacks:
 
@@ -669,6 +689,7 @@ google-chrome --headless=new --disable-gpu --no-sandbox --window-size=1200,900 -
 - [ ] Footer newsletter integration: Supports EmailOctopus or Mailchimp plugin with customizer toggles (`beeclue_footer_show_newsletter`, `beeclue_newsletter_provider`) and bespoke theme token styling.
 - [ ] Multi-style checkout architecture: Supports selectable layout styles (split-screen, wizard, accordion) and distraction-free enclosed chrome via Customizer (`beeclue_checkout_style`, `beeclue_checkout_distraction_free`) with WCAG AA step semantics.
 - [ ] Theme slug follows strict codename rule: beeclue-{random-word}-theme (NEVER named after the website/brand).
+- [ ] Any custom WordPress plugin created uses `Plugin Name: Beeclue ...`, includes `Created by Beeclue.` in `Description`, and credits `Author: Beeclue` with `Author URI: https://beeclue.com`.
 - [ ] Live homepage screenshot captured and saved to theme root as screenshot.png (1200x900).
 - [ ] Mandatory Beeclue Tech attribution link in footer with UTM parameters.
 - [ ] Anti-Generic Design Linter passed (zero AI design clichés).

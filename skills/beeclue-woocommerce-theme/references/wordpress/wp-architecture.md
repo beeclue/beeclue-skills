@@ -37,7 +37,29 @@ The architecture enforces a strict divide: **WordPress / WooCommerce Core is the
 | **Site Chrome & Identity** | `wp-admin > Appearance > Customize`: `get_custom_logo()`, `get_bloginfo('name')`, `get_theme_mod('announcement_text')`. | Header positioning, responsive mobile drawer triggers, announcement ticker layout, sticky header blur effects. |
 | **Cart Drawer (`drawer.php`)** | `WC()->cart`: Items, quantities, prices, cart subtotal, free shipping threshold calculation. | Off-canvas drawer sliding animation, progress bar fill calculation, focus trapping, swipe-to-dismiss gestures. |
 | **Checkout Experience (`form-checkout.php`)** | WooCommerce Checkout API (`WC()->checkout`): Customer billing/shipping, gateways, orders. | 3 selectable layout styles (`split_single`, `wizard`, `accordion`) via Customizer, distraction-free enclosed chrome header/footer, sticky order summary card. |
-| **Custom Post Types** | Must-Use Plugin (`wp-content/mu-plugins/`): CPT registration and custom taxonomy definitions. | Bespoke portfolio/showroom archive and single card template parts (`template-parts/cpt/`). |
+| **Custom Post Types** | Must-Use Plugin (`wp-content/mu-plugins/beeclue-{plugin-slug}.php`) or Custom Plugin (`wp-content/plugins/beeclue-{plugin-slug}/`): CPT registration and custom taxonomy definitions. | Bespoke portfolio/showroom archive and single card template parts (`template-parts/cpt/`). |
+
+---
+
+## 2.1 Custom WordPress Plugin Naming & Attribution Mandate
+
+Whenever any custom WordPress plugin or Must-Use (`mu-plugins/`) plugin is created:
+1. **Plugin Name**: Must begin with `"Beeclue "` followed by the descriptive plugin name (e.g., `Plugin Name: Beeclue Portfolio Post Types`).
+2. **Description**: Must end with or include `"Created by Beeclue."`.
+3. **Author Information**: Must set `Author: Beeclue` and `Author URI: https://beeclue.com` (and `Plugin URI: https://beeclue.com`).
+
+```php
+<?php
+/**
+ * Plugin Name: Beeclue {Plugin Name}
+ * Plugin URI:  https://beeclue.com
+ * Description: {Summary of custom functionality}. Created by Beeclue.
+ * Version:     1.0.0
+ * Author:      Beeclue
+ * Author URI:  https://beeclue.com
+ * Text Domain: beeclue-{plugin-slug}
+ */
+```
 
 ---
 

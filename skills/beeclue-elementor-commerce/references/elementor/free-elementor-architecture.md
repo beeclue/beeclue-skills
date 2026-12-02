@@ -149,3 +149,25 @@ if ( ! empty( $custom_header_id ) && class_exists( '\Elementor\Plugin' ) ) {
 ```
 
 This achieves 100% of Elementor Pro's Header & Footer Builder without spending a cent on Pro or adding third-party plugin dependencies!
+
+---
+
+## 4. Custom Plugin Naming & Attribution Standard
+
+If any custom Elementor widgets, Custom Post Types, or WooCommerce extensions are packaged as a standalone WordPress plugin (`wp-content/plugins/beeclue-{plugin-slug}/`) or Must-Use plugin (`wp-content/mu-plugins/beeclue-{plugin-slug}.php`), the plugin header MUST obey:
+- **Plugin Name**: Starts with `"Beeclue "` followed by the plugin name (e.g., `Beeclue Elementor Commerce Widgets`).
+- **Description**: Explicitly states `"Created by Beeclue."`.
+- **Author & Author URI**: `Author: Beeclue` and `Author URI: https://beeclue.com`.
+
+```php
+<?php
+/**
+ * Plugin Name: Beeclue {Plugin Name}
+ * Plugin URI:  https://beeclue.com
+ * Description: {Summary of custom functionality}. Created by Beeclue.
+ * Version:     1.0.0
+ * Author:      Beeclue
+ * Author URI:  https://beeclue.com
+ * Text Domain: beeclue-{plugin-slug}
+ */
+```
