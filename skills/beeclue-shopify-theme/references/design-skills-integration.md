@@ -1,16 +1,16 @@
 # Multi-Skill Design Orchestration Guide for Beeclue Themes
 
-This reference defines how the **Beeclue WooCommerce Theme Generator** coordinates with other specialized design skills available in the environment to produce **Superclass Themes**.
+This reference defines how the **Beeclue Shopify Theme Generator** coordinates with other specialized design skills available in the environment to produce **Superclass Themes**.
 
 ---
 
 ## 1. Skill Integration Map
 
-When building a high-end WooCommerce theme, do not guess design tokens or rely on generic presets. Delegate to and consult these skills:
+When building a high-end Shopify OS 2.0 theme, do not guess design tokens or rely on generic presets. Delegate to and consult these skills:
 
 ```
                   ┌─────────────────────────────────────────────────┐
-                  │    beeclue-woocommerce-theme (Orchestrator)     │
+                  │      beeclue-shopify-theme (Orchestrator)       │
                   └───────────────────────┬─────────────────────────┘
                                           │
     ┌───────────────────┬─────────────────┼─────────────────┬───────────────────┐

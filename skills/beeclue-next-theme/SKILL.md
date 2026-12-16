@@ -50,6 +50,17 @@ node -v && npm -v
 ```
 - Ensure Node.js 18.18+ or 20+ is active.
 
+### 1.1b First-Run Companion Design Skills Bootstrap (Mandatory)
+Whenever `beeclue-next-theme` is invoked for the first time in any environment (Antigravity, Claude Code, Codex, OpenCode, Cursor), verify that the 5 companion design skills (`hallmark`, `unslop`, `hairline-create`, `hairline-adopt`, `astryx`) are installed and auto-install any missing ones (consult [references/design-skills-orchestration.md](references/design-skills-orchestration.md)):
+```bash
+for pkg in "Nutlope/hallmark:hallmark" "heydamir/unslop:unslop" "lucasmarkes/hairline:hairline-create" "meta/astryx:astryx"; do
+  repo="${pkg%%:*}"; skill="${pkg##*:}"
+  if [ ! -f "$HOME/.gemini/config/skills/$skill/SKILL.md" ] && [ ! -f "$HOME/.claude/skills/$skill/SKILL.md" ] && [ ! -f "$HOME/.codex/skills/$skill/SKILL.md" ] && [ ! -f "$HOME/.opencode/skills/$skill/SKILL.md" ] && [ ! -f "$HOME/.agents/skills/$skill/SKILL.md" ]; then
+    npx --yes skills add "$repo" --skill '*' -g -y || true
+  fi
+done
+```
+
 ### 1.2 Empty Directory Detection & Auto-Scaffolding
 If the target directory is empty or lacks a `package.json`:
 ```bash
@@ -156,11 +167,11 @@ Execute these 26 steps sequentially for every build:
 4. Execute competitive differentiation scan (Consult references/intelligence/competitive-intelligence.md).
 
 [MCP ENHANCEMENT & BRAND ARCHITECTURE]
-5. Verify 21st.dev / StitchMCP availability or confirm fallback with user (Consult references/nextjs/mcp-design-workflow.md).
-6. Synthesize quantitative Brand DNA (0–100 coordinate vector across 4 dimensions).
+5. Bootstrap companion skills (`hallmark`, `unslop`, `hairline-create`, `hairline-adopt`, `astryx`) & verify 21st.dev / StitchMCP availability (Consult references/design-skills-orchestration.md & references/nextjs/mcp-design-workflow.md).
+6. Synthesize quantitative Brand DNA (0–100 coordinate vector across 4 dimensions) and lock in Hallmark's Design Floor.
 7. Select primary Design Archetype + UI Style: consult archetypes-library.md AND ui-styles-library.md + industry-style-matrix.md, present Top 3 styles with rationale, and obtain explicit user confirmation (NEVER assume — no build without a confirmed `ui_style`).
 8. Emit machine-readable YAML Design Contract (must include confirmed `ui_style`).
-9. Compute 5-Layer Design Tokens (Consult references/design/superclass-tokens.md).
+9. Compute 5-Layer Design Tokens (Consult references/design/superclass-tokens.md & `astryx` token/component conventions).
 
 [SCAFFOLDING & BASELINE CONFIGURATION]
 10. Detect environment and scaffold latest Next.js 15+ if directory is empty (Consult references/nextjs/scaffolding-automation.md).
@@ -173,7 +184,7 @@ Execute these 26 steps sequentially for every build:
 15. Construct 4-column Footer (src/components/layout/footer.tsx) with mandatory Beeclue Tech attribution & UTM tags.
 16. Author 7-Chapter Homepage progression (Consult references/content/business-narrative.md; for law firms, enforce the Visual Evidence Mandate in references/intelligence/industries/professional-services.md).
 17. Implement Apple-grade Bento Feature Grid with asymmetric weights & Motion-Primitives Spotlight/BorderTrail (Consult references/design/layout-grids.md & references/nextjs/motion-primitives.md).
-18. Curate photographic assets using Unsplash image engine (Consult references/nextjs/unsplash-image-pipeline.md).
+18. Curate photographic assets using Unsplash image engine (Consult references/nextjs/unsplash-image-pipeline.md) and craft bespoke pointer-reactive isometric figures via `hairline-create` / `hairline-adopt` where appropriate.
 19. Enforce razor-thin luxury iconography (stroke-width 1.25px to 1.5px; zero emojis) & integrate Motion-Primitives animations (TextShimmer, InfiniteSlider, Magnetic; consult references/nextjs/motion-primitives.md).
 20. Implement accessible FAQ Accordion component with keyboard navigation (Consult references/nextjs/component-specs.md).
 
@@ -184,7 +195,7 @@ Execute these 26 steps sequentially for every build:
 24. Establish internal link silo structure with semantic breadcrumbs and topic hubs (Consult references/seo/internal-linking.md).
 
 [QUALITY GATES & CERTIFICATION]
-25. Execute Anti-Generic Design Linter (Banning emojis, chip spam, AI purple gradients; enforcing human art direction).
+25. Execute `unslop` 9-pass craftsmanship redline, Hallmark `sloplint.mjs` check, and Anti-Generic Design Linter (Consult references/design-skills-orchestration.md).
 26. Submit build to Independent Design Critic (100-point rubric; iterate if score < 80, certify if >= 90).
 ```
 
@@ -417,6 +428,8 @@ Score $< 80$ triggers mandatory revision; score $\ge 90$ certifies **Bespoke App
 ## 13. VERIFICATION CHECKLIST
 
 - [ ] Node.js verified and latest Next.js 15+ installed in empty directories.
+- [ ] Companion design skills (`hallmark`, `unslop`, `hairline-create`, `hairline-adopt`, `astryx`) verified/installed on first run and orchestrated across build & QA (consult references/design-skills-orchestration.md).
+- [ ] Hallmark Design Floor & `sloplint.mjs` passed and `unslop` 9-pass redline executed before certification.
 - [ ] 21st.dev (`magic` MCP) & StitchMCP verified or user fallback confirmed.
 - [ ] Interactive discovery questionnaire completed with client.
 - [ ] Industry and Color Theme explicitly confirmed by user before scaffolding (NEVER assumed).

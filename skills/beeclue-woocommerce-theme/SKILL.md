@@ -68,6 +68,17 @@ vendor/bin/phpcs --standard=WordPress,WordPress-Extra /path/to/theme/
 ```
 - Recommend running PHP_CodeSniffer with WordPress Coding Standards (`WordPress-Core`, `WordPress-Extra`) against all generated PHP files to audit sanitization, escaping, and coding standards, complementing automated CSS unit-formatting checks.
 
+### 1.5 First-Run Companion Design Skills Bootstrap (Mandatory)
+Whenever `beeclue-woocommerce-theme` is invoked for the first time in any environment (Antigravity, Claude Code, Codex, OpenCode, Cursor), verify that the 5 companion design skills (`hallmark`, `unslop`, `hairline-create`, `hairline-adopt`, `astryx`) are installed and auto-install any missing ones (consult [references/design-skills-orchestration.md](references/design-skills-orchestration.md)):
+```bash
+for pkg in "Nutlope/hallmark:hallmark" "heydamir/unslop:unslop" "lucasmarkes/hairline:hairline-create" "meta/astryx:astryx"; do
+  repo="${pkg%%:*}"; skill="${pkg##*:}"
+  if [ ! -f "$HOME/.gemini/config/skills/$skill/SKILL.md" ] && [ ! -f "$HOME/.claude/skills/$skill/SKILL.md" ] && [ ! -f "$HOME/.codex/skills/$skill/SKILL.md" ] && [ ! -f "$HOME/.opencode/skills/$skill/SKILL.md" ] && [ ! -f "$HOME/.agents/skills/$skill/SKILL.md" ]; then
+    npx --yes skills add "$repo" --skill '*' -g -y || true
+  fi
+done
+```
+
 ---
 
 ## 2. MANDATORY CLIENT DISCOVERY: INDUSTRY & COLOR THEME PROTOCOL
@@ -107,10 +118,10 @@ Execute these 26 steps in sequence for every store build:
 7. Execute competitive intelligence audit (Consult references/intelligence/competitive-intelligence.md)
 
 [STRATEGY & ARCHITECTURE]
-8. Synthesize quantitative Brand DNA (0–100 coordinate vectors)
-9. Select Design Archetype or composite hybrid (Consult references/design/archetypes-library.md)
+8. Bootstrap companion design skills (`hallmark`, `unslop`, `hairline-create`, `hairline-adopt`, `astryx`) & synthesize quantitative Brand DNA (Consult references/design-skills-orchestration.md)
+9. Select Design Archetype or composite hybrid (Consult references/design/archetypes-library.md & Hallmark Design Floor)
 10. Generate machine-readable Design Contract (YAML specification)
-11. Compute 5-Layer Design Tokens (Consult references/design/superclass-tokens.md)
+11. Compute 5-Layer Design Tokens (Consult references/design/superclass-tokens.md & `astryx` token/ARIA invariants)
 12. Establish component specifications (5-state interactive matrices)
 13. Define commerce strategy (Conditionalize features: shipping bar, sticky CTA, urgency tags)
 
@@ -122,11 +133,11 @@ Execute these 26 steps in sequence for every store build:
 18. Construct footer.php (Dynamic footer menus, newsletter signup, mandatory Beeclue Tech attribution & UTM parameters)
 19. Implement single-product sticky buy bar, visual variant swatches, and catalog cards
 20. Implement AJAX slide-out cart drawer with dynamic free shipping progress bar & cross-sells
-21. Author native WordPress templates: front-page.php/template-home.php (7 chapters), home.php/index.php (editorial blog with pagination), single.php (article with author bio & comments), archive.php, page.php, comments.php, About, Contact, FAQ, 404, Search
+21. Author native WordPress templates: front-page.php/template-home.php (7 chapters), home.php/index.php (editorial blog with pagination), single.php (article with author bio & comments), archive.php, page.php, comments.php, About, Contact, FAQ, 404, Search, plus optional `hairline-create`/`hairline-adopt` isometric figure partial (`template-parts/ui/hairline-figure.php`)
 22. Output dynamic JSON-LD SEO structured data (Consult references/quality/seo-schema.md)
 
 [QUALITY & VERIFICATION GATES]
-23. Run Anti-Generic Design Linter (Check for purple gradients, card spam, filler buzzwords)
+23. Execute `unslop` 9-pass craftsmanship redline, Hallmark `sloplint.mjs`, and Anti-Generic Design Linter (Consult references/design-skills-orchestration.md)
 24. Run Multi-Vector Quality Audits & capture live homepage theme screenshot.png (1200x900 in theme root; consult references/wordpress/theme-screenshot.md)
 25. Submit build to Independent Design Critic (Score on 100-point rubric; iterate if score < 80)
 26. Certify production readiness (Score >= 90)
@@ -669,6 +680,8 @@ google-chrome --headless=new --disable-gpu --no-sandbox --window-size=1200,900 -
 ## 11. VERIFICATION CHECKLIST
 
 - [ ] Industry and Color Theme explicitly confirmed by user before scaffolding (NEVER assumed).
+- [ ] Companion design skills (`hallmark`, `unslop`, `hairline-create`, `hairline-adopt`, `astryx`) verified/installed on first run and orchestrated across build & QA (consult references/design-skills-orchestration.md).
+- [ ] Hallmark Design Floor & `sloplint.mjs` passed and `unslop` 9-pass redline executed before certification.
 - [ ] Quantitative Brand DNA (0–100) established before writing code.
 - [ ] Machine-readable Design Contract emitted and respected by all templates.
 - [ ] 5-layer CSS tokens declared in `style.css` without invalid syntax spacing (e.g., `2.5rem`, `150ms`).

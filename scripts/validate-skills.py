@@ -60,7 +60,8 @@ def validate_woocommerce_theme():
             "quality/visual-qa.md", "quality/a11y-wcag.md", "quality/performance-cwv.md",
             "quality/seo-schema.md", "quality/design-critic.md",
             "content/brand-copy.md", "content/content-strategy.md",
-            "examples/lumiere-reasoning.md"
+            "examples/lumiere-reasoning.md",
+            "design-skills-orchestration.md"
         ]
         for rel_path in expected_files:
             full_path = os.path.join(references_dir, rel_path)
@@ -157,7 +158,8 @@ def validate_next_theme():
         "quality/visual-qa.md", "quality/a11y-wcag.md", "quality/performance-cwv.md",
         "quality/design-critic.md",
         "content/brand-copy.md", "content/business-narrative.md",
-        "examples/apple-grade-case-study.md"
+        "examples/apple-grade-case-study.md",
+        "design-skills-orchestration.md"
     ]
 
     for rel_path in expected_files:
@@ -266,7 +268,8 @@ def validate_shopify_theme():
         "quality/visual-qa.md", "quality/a11y-wcag.md", "quality/performance-cwv.md",
         "quality/seo-schema.md", "quality/design-critic.md",
         "content/brand-copy.md", "content/content-strategy.md",
-        "examples/lumiere-shopify-reasoning.md"
+        "examples/lumiere-shopify-reasoning.md",
+        "design-skills-orchestration.md"
     ]
     for rel_path in expected_files:
         full_path = os.path.join(references_dir, rel_path)
@@ -466,7 +469,8 @@ def validate_elementor_commerce():
         "design/archetypes-library.md",
         "design/anti-generic-linter.md",
         "commerce/cart-checkout.md",
-        "quality/design-critic.md"
+        "quality/design-critic.md",
+        "design-skills-orchestration.md"
     ]
     for rel_path in expected_files:
         full_path = os.path.join(references_dir, rel_path)

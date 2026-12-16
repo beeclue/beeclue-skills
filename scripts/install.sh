@@ -14,6 +14,7 @@ UNIVERSAL_DIR="$HOME/.agents/skills"
 # Parse CLI arguments
 TARGET_AGENT="all"
 TARGET_SKILL=""
+INSTALL_COMPANIONS=true
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -29,14 +30,18 @@ while [[ $# -gt 0 ]]; do
       TARGET_AGENT="all"
       shift
       ;;
+    --skip-companions)
+      INSTALL_COMPANIONS=false
+      shift
+      ;;
     --help|-h)
       echo "Beeclue Skills — Universal AI Agent Installer"
-      echo "Usage: ./install.sh [--agent agy|claude|codex|opencode|all] [--skill <skill-name>]"
+      echo "Usage: ./install.sh [--agent agy|claude|codex|opencode|all] [--skill <skill-name>] [--skip-companions]"
       exit 0
       ;;
     *)
       echo "Unknown option: $1"
-      echo "Usage: ./install.sh [--agent agy|claude|codex|opencode|all] [--skill <skill-name>]"
+      echo "Usage: ./install.sh [--agent agy|claude|codex|opencode|all] [--skill <skill-name>] [--skip-companions]"
       exit 1
       ;;
   esac
@@ -107,6 +112,38 @@ for dir in "${DEST_DIRS[@]}"; do
     echo "✓ Installed $skill → $dir/$skill"
   done
 done
+
+# Install companion design skills (Hallmark, Unslop, Hairline, Astryx) for design skills
+NEEDS_COMPANIONS=false
+for skill in "${SKILLS_TO_INSTALL[@]}"; do
+  case "$skill" in
+    beeclue-next-theme|beeclue-woocommerce-theme|beeclue-elementor-commerce|beeclue-shopify-theme)
+      NEEDS_COMPANIONS=true
+      ;;
+  esac
+done
+
+if [ "$INSTALL_COMPANIONS" = true ] && [ "$NEEDS_COMPANIONS" = true ]; then
+  echo ""
+  echo "Installing companion design skills (Hallmark, Unslop, Hairline, Astryx)..."
+  COMPANION_AGENT_FLAG="*"
+  case "$TARGET_AGENT" in
+    agy|antigravity|gemini) COMPANION_AGENT_FLAG="antigravity" ;;
+    claude|claude-code)     COMPANION_AGENT_FLAG="claude-code" ;;
+    codex)                  COMPANION_AGENT_FLAG="codex" ;;
+    opencode)               COMPANION_AGENT_FLAG="opencode" ;;
+    all)                    COMPANION_AGENT_FLAG="*" ;;
+  esac
+
+  if command -v npx >/dev/null 2>&1; then
+    for repo in "Nutlope/hallmark" "heydamir/unslop" "lucasmarkes/hairline" "meta/astryx"; do
+      npx --yes skills add "$repo" --skill '*' -g -a "$COMPANION_AGENT_FLAG" -y || \
+        echo "⚠️  Could not auto-install $repo (it will be auto-installed on first skill run)."
+    done
+  else
+    echo "⚠️  npx not found; companion skills will be auto-installed when a Beeclue design skill runs."
+  fi
+fi
 
 echo ""
 echo "🎉 Installation complete!"

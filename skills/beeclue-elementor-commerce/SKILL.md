@@ -77,6 +77,17 @@ wp option update elementor_experiment-e_optimized_css_loading active --path=/pat
 wp option update elementor_experiment-e_font_icon_svg active --path=/path/to/site
 ```
 
+### 1.4 First-Run Companion Design Skills Bootstrap (Mandatory)
+Whenever `beeclue-elementor-commerce` is invoked for the first time in any environment (Antigravity, Claude Code, Codex, OpenCode, Cursor), verify that the 5 companion design skills (`hallmark`, `unslop`, `hairline-create`, `hairline-adopt`, `astryx`) are installed and auto-install any missing ones (consult [references/design-skills-orchestration.md](references/design-skills-orchestration.md)):
+```bash
+for pkg in "Nutlope/hallmark:hallmark" "heydamir/unslop:unslop" "lucasmarkes/hairline:hairline-create" "meta/astryx:astryx"; do
+  repo="${pkg%%:*}"; skill="${pkg##*:}"
+  if [ ! -f "$HOME/.gemini/config/skills/$skill/SKILL.md" ] && [ ! -f "$HOME/.claude/skills/$skill/SKILL.md" ] && [ ! -f "$HOME/.codex/skills/$skill/SKILL.md" ] && [ ! -f "$HOME/.opencode/skills/$skill/SKILL.md" ] && [ ! -f "$HOME/.agents/skills/$skill/SKILL.md" ]; then
+    npx --yes skills add "$repo" --skill '*' -g -y || true
+  fi
+done
+```
+
 ---
 
 ## 2. MANDATORY CLIENT DISCOVERY: INDUSTRY & COLOR THEME PROTOCOL
@@ -110,10 +121,10 @@ Execute these 26 steps in sequence for every store build:
 5. Audit industry & competitor benchmarks
 
 [STRATEGY & ARCHITECTURE]
-6. Synthesize quantitative Brand DNA (0–100 coordinate vectors)
-7. Select Design Archetype (Consult references/design/archetypes-library.md)
+6. Bootstrap companion design skills (`hallmark`, `unslop`, `hairline-create`, `hairline-adopt`, `astryx`) & synthesize quantitative Brand DNA (Consult references/design-skills-orchestration.md)
+7. Select Design Archetype (Consult references/design/archetypes-library.md & Hallmark Design Floor)
 8. Generate machine-readable Design Contract (YAML specification)
-9. Compute 5-Layer Design Tokens (Consult references/design/superclass-tokens.md)
+9. Compute 5-Layer Design Tokens (Consult references/design/superclass-tokens.md & `astryx` token/ARIA invariants)
 10. Define commerce strategy (shipping threshold, sticky PDP bar, variant swatches)
 
 [CORE THEME SCAFFOLDING & PERFORMANCE]
@@ -126,7 +137,7 @@ Execute these 26 steps in sequence for every store build:
 
 [BESPOKE EXTENSIONS & DYNAMIC INGESTION]
 17. Register custom 'beeclue-commerce' Elementor widget category (Consult references/elementor/widget-engineering.md)
-18. Author custom PHP widgets: Shipping Meter, Hero Split, Product Grid, Brand Story, Trust Marquee
+18. Author custom PHP widgets: Shipping Meter, Hero Split, Product Grid, Brand Story, Trust Marquee (plus optional `hairline-create`/`hairline-adopt` isometric figure widget)
 19. Implement Dynamic Shortcodes Engine ("Dynamic Tags without Pro", Consult references/elementor/dynamic-shortcodes.md)
 20. Implement WooCommerce Elementor Hook Injection (Shop Banners & PDP Story Tabs, Consult references/elementor/woocommerce-hooks-injection.md)
 21. Implement Customizer Elementor Header & Footer Template selector (Consult references/elementor/free-elementor-architecture.md)
@@ -137,7 +148,7 @@ Execute these 26 steps in sequence for every store build:
 24. Construct Front Page using seeded Elementor sections, configure primary menus, and capture live homepage theme screenshot.png (1200x900 in theme root; consult references/elementor/theme-screenshot.md)
 
 [QUALITY & VERIFICATION GATES]
-25. Run Anti-Generic Design Linter (Consult references/design/anti-generic-linter.md)
+25. Execute `unslop` 9-pass craftsmanship redline, Hallmark `sloplint.mjs`, and Anti-Generic Design Linter (Consult references/design-skills-orchestration.md & references/design/anti-generic-linter.md)
 26. Submit build to Independent Design Critic (Consult references/quality/design-critic.md; certify score >= 90)
 ```
 
@@ -331,6 +342,8 @@ Consult [references/commerce/cart-checkout.md](references/commerce/cart-checkout
 ## 14. VERIFICATION CHECKLIST
 
 - [ ] Industry and Color Theme explicitly confirmed by user before scaffolding (NEVER assumed).
+- [ ] Companion design skills (`hallmark`, `unslop`, `hairline-create`, `hairline-adopt`, `astryx`) verified/installed on first run and orchestrated across build & QA (consult references/design-skills-orchestration.md).
+- [ ] Hallmark Design Floor & `sloplint.mjs` passed and `unslop` 9-pass redline executed before certification.
 - [ ] 100% Free Elementor compatibility verified (Zero Elementor Pro dependency).
 - [ ] Elementor modern performance experiments enabled via WP-CLI (Containers, nested elements, optimized assets).
 - [ ] Local GDPR-compliant font preloading configured (`elementor/frontend/print_google_fonts` decoupled).
