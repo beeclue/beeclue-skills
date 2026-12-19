@@ -10,3 +10,5 @@ Review the supplied brief, website or brand kit as authorized. Separate evidence
 If a direction is undecided, vary visual language across concept boards while keeping the problem and payoff constant. Use original characters and obtain permission for third-party assets.
 
 Write a concise profile in the customer's own blueprint/profile.md or their existing equivalent. Give each decision a status of confirmed, proposed or open. Include success measures, brand and editorial boundaries, approved paths, production settings, release rules and unresolved choices. Never store secrets. Present the summary for correction. Treat later feedback as version-specific unless the customer makes it a standing preference.
+
+Ask which decisions are durable and which apply to this cut only. Include destination-specific constraints, audience accessibility, languages, claim review, allowed services and examples of rejected styles. Record recurring characters separately. Keep private performance notes outside the profile.

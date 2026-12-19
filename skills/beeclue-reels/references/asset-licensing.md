@@ -1,0 +1,4 @@
+# Trace each source
+Use the project's approved asset workflow. For Openverse filter for the actual intended commercial use and edits, then open the original creator page. Check licence version, audio samples, recognizable people, trademarks and permissions separately. Prefer original work, verified CC0 or compatible CC BY where appropriate. Hold uncertain material, restricted adaptations or incompatible terms for review. Search metadata alone is insufficient.
+
+Keep a local ledger per asset ID with creator, title, source URL or internal provenance, licence and link, permitted scope, evidence date, changes, credit text, final time range and approval. Include fonts, voices, music, effects, artwork and templates. Track synthetic tool, consent, required credit and disclosure separately. Match actual uses against the final timeline, remove unused credits and export required attribution with the release. Never include private evidence in public copy.

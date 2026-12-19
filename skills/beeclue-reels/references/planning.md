@@ -1,0 +1,2 @@
+# Batch
+Use the [calendar](../templates/batch-plan.template.md). Confirm capacity and cadence. Map pillars to viewer questions and one objective each. Rotate demonstration, story and proof. Example week — show a frustrating task, compare two approaches, answer an objection. For a month repeat the strongest question with fresh evidence and reserve one slot for learning. Avoid adjacent repeats of hook, prop and payoff. Batch compatible sets and voice sessions while keeping customer folders isolated. Budget review and rights clearance. A calendar is a proposal only.

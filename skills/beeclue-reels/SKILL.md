@@ -1,22 +1,21 @@
 ---
 name: beeclue-reels
-description: "Plan, create, refine or compare Instagram Reels using a customer-specific creative blueprint. Use for brand onboarding, short-form storyboards, local reel production and release checks. Excludes general web design, account administration and automatic posting."
+description: "Create or review Instagram Reels and YouTube Shorts. Use for customer brand discovery, hook variants, concept boards, character comedy, timed scripts, local rendering, captions, release QC, content calendars and performance reviews. Excludes account administration and automatic posting."
 ---
 
-# Instagram reel production
+# Short-form production · 1.1
 
-## Establish scope
+Identify the active customer root. Read its instructions and blueprint/profile.md when available. Keep the customer's layout, language, delivery specs, installed tools and approved aesthetics. Never infer a brand from the skill name or import another project's assets, metrics or preferences. Store all work in the customer's project, never here. No secrets in records. Confirm unresolved consequential choices only. Separate experiments from standing preferences.
 
-Identify the active customer's project before reading brand materials. Use project instructions and blueprint/profile.md when present. Resolve paths relative to that project. Never infer a customer from the skill name. Do not copy another customer's preferences, logo, assets, voice, credits or performance history.
+## Route by the requested outcome
 
-- New customer or missing profile — use [discovery](references/discovery.md). Start from supplied materials and ask only unanswered questions.
-- Existing customer — use established decisions. Confirm only unresolved choices that matter to this request. Keep a one-off experiment separate from enduring preferences.
-- Review or comparison — inspect existing outputs first. Preserve old versions. Do not start a new production or change the profile for a critique alone.
+Start with the most complete input. Preserve recordings, approved scripts and previous versions. Load only relevant links. Stop at the requested stage.
 
-## Produce only what the brief requires
-
-For a plan, deliver a hook, visible cause and effect, payoff and proposed shots. For a new visual direction, offer three clearly different concepts using the same story and let the customer select a direction before locking a style. Treat a pilot as an experiment until reviewed.
-
-For production, use [production checks](references/production.md). Inspect actual installed tools before promising a render. Prefer the project's existing scripts and assets. This skill provides guidance and requires a separate rendering environment. Respect the budget and avoid sending private materials to external services without authorization.
-
-Keep output versioned, record exceptions and distinguish technical verification from creative acceptance. Deliver local links and the requested copy. Do not post, push or publish without explicit authorization.
+- **Onboard** with [discovery](references/discovery.md) and a [profile](templates/profile.template.md). A missing profile need not block a generic pitch. Keep unknowns visible.
+- **Pitch** with [creative direction](references/creative-direction.md). For a new look give three distinct boards for one story, then wait for selection. For a new story in an established style vary the mechanism instead.
+- **Plan** one problem, observable change and viewer action in a [brief](templates/creative-brief.template.md). Compare three [hooks](references/hooks.md) unless locked. Use [story structure](references/storytelling.md), a [script](templates/script.template.md) and [shot table](templates/storyboard.template.md). Label fiction, demonstrate claims and remove unsupported implications.
+- **Direct** with [characters](references/characters.md), [acting](references/animation.md), [physical comedy](references/physical-comedy.md), [camera](references/cinematography.md) and [sound](references/sound-design.md) where relevant. Test an opening, transition and payoff before full production.
+- **Produce** using [production](references/production.md), [rights](references/asset-licensing.md), [captions](references/captions.md), [specs](references/specs.md) and [local commands](scripts/README.md). Check installed tools first. Respect budget and local-only preferences. Get authorization before sending private material to services. Save a fresh version.
+- **Review** with [quality control](references/quality-control.md). Compare existing cuts at matched story beats and timestamps. Report observed defects with fixes. Review alone leaves inputs and profile unchanged.
+- **Package** requested [copy](references/copy-templates.md), local links, credits and a [release record](templates/release-record.template.md). Separate automated results, human checks, open risks and creative approval. Never imply an unperformed check passed. Stop at delivery. Publishing is a separate explicitly authorized task. Never push automatically.
+- **Batch** with [planning](references/planning.md). **Learn** from [measurement](references/measurement.md) only when requested. Never manufacture results.

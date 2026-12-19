@@ -1,0 +1,4 @@
+# Direct the body
+Block silhouettes in stepped poses before smoothing. Lead attention with eyes, then head, chest and hips. Plant the supporting foot and shift mass over it before lifting the other. Lock contacts in world space. A carried prop follows the grip until release, then gravity and collision take over. Animate cloth or loose parts with delayed settling. Use irregular breathing and motivated blinks.
+
+Example reach at 60 fps — frames 0–5 glance, 6–14 shift away, 15–26 accelerate, 27 fingertip contact, 28–32 compress, 33–44 recover. Rescale by seconds and vary with object mass. Parent the button travel to contact depth. Pause on the readable expression. Scrub contact ±3 frames for slipping, penetrations, floating feet and broken shadows. Review at normal speed with sound. Avoid stretching a flat image to simulate a camera orbit.

@@ -1,0 +1,24 @@
+# Local commands
+
+Run from the skill folder with absolute project paths and a new output directory. Python 3.9+ standard library, FFmpeg and ffprobe on PATH. Specify a trusted installed HyperFrames executable for rendering (tested with 0.10.43). No automatic installs. Render only trusted projects. For offline work check all HTML, scripts, fonts and assets are local and the browser is already cached. External tools and compositions can access the network.
+
+```sh
+export HF_BIN=/absolute/path/to/hyperframes
+sh scripts/check_env.sh --render
+sh scripts/render.sh "$PROJECT" "$OUT/master.mp4" 60
+python3 scripts/captions.py "$PROJECT/words.json" --out "$OUT/subs.srt"
+python3 scripts/captions.py "$OUT/subs.srt" --duration 78
+python3 scripts/qc.py "$OUT/master.mp4" --fps 60 --duration 78 > "$OUT/qc.json"
+python3 scripts/contact_sheet.py "$OUT/master.mp4" "$OUT/sheet.jpg"
+python3 scripts/verify_release.py "$OUT/master.mp4" "$OUT/qc.json" "$OUT/cover.jpg" "$OUT/copy.md" "$OUT/credits.txt" "$OUT/record.md" --srt "$OUT/subs.srt"
+```
+
+Use actual timing and fps. Render wraps check and render for an existing index.html. It does not author scenes, append an outro, master stems or burn captions. Bind edited cues in the composition before the final render. For existing exports start with QC.
+
+Word input is a UTF-8 JSON array such as [{"text":"Hello","start":0.1,"end":0.9}] in seconds. Supply spacing-ready tokens or phrases. Warnings flag short or dense cues and wrapping. Exact overlaps and out-of-range cues fail. No transcription service is called.
+
+QC decodes video, checks average fps, dimensions, codec, pixel format, audio rate, duration and encoded loudness. Use --size W H, --rate, --lufs, --peak, --tolerance and --silent (allow absent audio). Use --box L T R B for the 12-tile sheet in 1080×1920 design coordinates. Inspect the actual first and last frames separately. A scan may miss short defects.
+
+Verifier requires a matching QC hash, same-size JPEG/PNG cover, social copy, credits, completed review record and SRT or --no-speech. Use --required for copy phrases and --exclude for disallowed public text, repeat as needed. Keep [OPEN] until a field is resolved or explained. Zero exit means automated checks passed only. Inspect review entries with [quality control](../references/quality-control.md). Never infer rights, visual logo count, transcript accuracy or publication approval from these checks.
+
+QC checks packet presentation intervals for constant cadence. For a source timeline export use --timeline clips.json --outros 1 (or 0) on verify_release.py. Input is an array of objects such as [{"kind":"outro","start":16,"end":20}] in seconds. This checks the declared number and end placement. Confirm the actual picture separately.

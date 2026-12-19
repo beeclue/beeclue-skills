@@ -1,0 +1,4 @@
+# Speech and accessible text
+Prefer approved word boundaries. Convert source units to seconds and apply actual edit offsets. For existing audio without timing use an authorized local aligner and compare its transcript with the recording. Never invent word timings. Use scripts/captions.py for draft cues and review. Use the same final cue source for visible text and SRT.
+
+Start with two lines of roughly 28 characters, about 3–5 words per cue, at least 0.7 s where possible and ≤20 characters/s. Review warnings in language context. Break by phrase, keep names and units together and preserve original script. Test glyph coverage, contrast over moving backgrounds, right-to-left order and pronunciation. For scripts without spaces supply presegmented timed phrases. Respect the customer's typography and accessibility preferences. Check start, middle and end against speech. Describe meaningful non-speech cues when appropriate.

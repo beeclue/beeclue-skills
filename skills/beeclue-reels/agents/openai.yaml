@@ -1,4 +1,4 @@
 interface:
   display_name: "Beeclue Reels"
-  short_description: "Build brand blueprints and produce Instagram reels"
-  default_prompt: "Use $beeclue-reels to review my brand brief and plan a first reel."
+  short_description: "Plan, direct and check branded Reels and Shorts"
+  default_prompt: "Use $beeclue-reels to review my brand brief, compare three opening ideas and plan a timed vertical story."
