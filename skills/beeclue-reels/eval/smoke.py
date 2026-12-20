@@ -26,6 +26,8 @@ def cli(name,*args,**kwargs):
 def test():
     for file in root.rglob('*.md'):
         for target in re.findall(r'\]\(([^)]+)\)',file.read_text()):
+            if target.startswith('https://'):
+                continue  # offline test checks local resources
             assert (file.parent/target).is_file(),target
     assert len(list((root/'eval/scenarios').glob('*.md')))==6
     run('sh',scripts/'check_env.sh')

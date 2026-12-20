@@ -12,4 +12,9 @@ else
   echo 'HyperFrames unavailable. Set HF_BIN for rendering.'
   if [ "${1:-}" = --render ]; then status=1; fi
 fi
+if [ "${1:-}" = --render ]; then shift; fi
+if [ "${1:-}" = --voice ]; then
+  shift
+  "${PYTHON:-python3}" "$(dirname "$0")/voice_gate.py" "$@" || status=1
+fi
 exit "$status"

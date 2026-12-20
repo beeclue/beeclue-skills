@@ -1,5 +1,7 @@
 # Local commands
 
+For Remotion and automatic routing follow the [motion workflow](../references/motion.md). These shell commands below cover existing HyperFrames projects.
+
 Run from the skill folder with absolute project paths and a new output directory. Python 3.9+ standard library, FFmpeg and ffprobe on PATH. Specify a trusted installed HyperFrames executable for rendering (tested with 0.10.43). No automatic installs. Render only trusted projects. For offline work check all HTML, scripts, fonts and assets are local and the browser is already cached. External tools and compositions can access the network.
 
 ```sh
@@ -22,3 +24,18 @@ QC decodes video, checks average fps, dimensions, codec, pixel format, audio rat
 Verifier requires a matching QC hash, same-size JPEG/PNG cover, social copy, credits, completed review record and SRT or --no-speech. Use --required for copy phrases and --exclude for disallowed public text, repeat as needed. Keep [OPEN] until a field is resolved or explained. Zero exit means automated checks passed only. Inspect review entries with [quality control](../references/quality-control.md). Never infer rights, visual logo count, transcript accuracy or publication approval from these checks.
 
 QC checks packet presentation intervals for constant cadence. For a source timeline export use --timeline clips.json --outros 1 (or 0) on verify_release.py. Input is an array of objects such as [{"kind":"outro","start":16,"end":20}] in seconds. This checks the declared number and end placement. Confirm the actual picture separately.
+
+## Per-Reel voice check
+
+Run [voice selection](../references/voice.md) before speech synthesis. The first command intentionally returns 1 while awaiting a choice. Additional services must be declared with repeated --require flags. No keys are sent or checked remotely.
+
+```sh
+python3 scripts/voice_gate.py --role host --role guest
+python3 scripts/voice_gate.py --role host --role guest --voice host="$HOST_ID" --voice guest="$GUEST_ID"
+python3 scripts/voice_gate.py --mode silent
+# Only after explicit local approval for this Reel, using an installed macOS voice
+python3 scripts/voice_gate.py --mode local --approve-local-once --voice narrator="$LOCAL_VOICE" --say script.txt narration.aiff
+```
+For a combined dependency and casting check run sh scripts/check_env.sh --render --voice followed by the same voice arguments.
+
+See [studio commands](../references/studio.md) for casting, production checks and delivery. Run python3 -B eval/studio.py and node eval/visibility.mjs with Three.js installed for offline regressions.

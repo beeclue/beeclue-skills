@@ -1,4 +1,4 @@
-# Beeclue Reels v1.1
+# Beeclue Reels v1.4
 
 Build a customer-specific blueprint, pitch or produce a vertical story, inspect a cut or plan an experiment. Read [the workflow](SKILL.md). Only the requested stages run. Customer content stays in the active project.
 

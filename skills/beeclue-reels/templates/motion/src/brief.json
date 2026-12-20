@@ -1,0 +1,16 @@
+{
+  "title":"Find the button",
+  "format":"editorial","mode":"proof","minimumNarrators":2,"fps":60,"duration":6,
+  "roles":["question","answer"],"palette":["#f6efe0","#162b29","#b63920"],
+  "scenes":[
+    {"start":0,"end":2,"kind":"type","headline":"Where is","accent":"Book now?","label":"THE FIVE-SECOND TEST","shot":"type reveal","cue":"tick"},
+    {"start":2,"end":4,"kind":"web","headline":"Six choices.","accent":"One task.","label":"BEFORE","shot":"cursor search","cue":"click"},
+    {"start":4,"end":6,"kind":"web","headline":"One clear","accent":"next step.","label":"AFTER","shot":"button closeup","cue":"bell","focus":true}
+  ],
+  "lines":[
+    {"role":"question","start":0.1,"end":1.9,"text":"Can you find the button?","scene":0},
+    {"role":"answer","start":2.1,"end":3.8,"text":"Too many choices.","scene":1},
+    {"role":"answer","start":4.1,"end":5.8,"text":"Make the next step clear.","scene":2}
+  ],
+  "sounds":[{"src":"tick.wav","start":0,"volume":0.5},{"src":"click.wav","start":2,"volume":0.55},{"src":"bell.wav","start":4,"volume":0.45}]
+}

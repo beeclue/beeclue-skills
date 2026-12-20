@@ -1,0 +1,13 @@
+{
+  "title":"Example",
+  "setting":"office","mechanism":"conveyor","joke":"return to sender",
+  "camera":["wide","tracking","insert"],"beats":[0,2.4,6.2],
+  "cast":{"host":{"appearance":"green jacket","motion":"slow turn","personality":"dry","voice":"current selection"}},
+  "approved_cast":{},
+  "hooks":[
+    {"line":"Where did it go?","curiosity":4,"clarity":2,"visual":4,"reason":"The missing object needs an early close-up."},
+    {"line":"This package came back.","curiosity":3,"clarity":5,"visual":5,"reason":"Visible reversal on frame one."},
+    {"line":"Something went wrong.","curiosity":2,"clarity":1,"visual":1,"reason":"No specific object."}
+  ],
+  "history":[{"title":"Earlier","setting":"station","mechanism":"track","joke":"late arrival","camera":["wide","tracking","insert"],"beats":[0,2,4]}]
+}

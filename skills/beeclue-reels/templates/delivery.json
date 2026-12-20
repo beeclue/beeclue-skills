@@ -1,0 +1,9 @@
+{
+  "slug":"[TODO]", "video":"master.mp4","cover":"cover.jpg","credits":"credits.txt","qc":"qc.json",
+  "srt":"captions.srt","history":"published.json","record":"release.md","required":[],"ai_required":true,
+  "platforms":{
+    "instagram":{"account":"[TODO]","caption":"[TODO]","location":"[TODO]","ai_label":true},
+    "shorts":{"account":"[TODO]","title":"[TODO]","caption":"[TODO]","location":"[TODO]","ai_label":true},
+    "tiktok":{"account":"[TODO]","caption":"[TODO]","location":"[TODO]","ai_label":true}
+  }
+}
