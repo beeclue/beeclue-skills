@@ -1,23 +1,27 @@
-# Companion Design Skills Bootstrap & Multi-Skill Orchestration (Next.js)
+# Companion Design Skills Finder, Smart Router & Execution Receipts (Next.js)
 
-This blueprint makes **`beeclue-next-theme`** self-bootstrapping wherever it is installed (Antigravity, Claude Code, Codex, OpenCode, Cursor). On first use, it ensures all companion design skills are installed and orchestrates them to craft bespoke, non-generic Next.js websites.
+This blueprint ensures **`beeclue-next-theme`** never passively skips companion design skills. On **Step 0** of every initial prompt, it discovers all installed design skills, auto-installs missing ones, routes the right stack for the aesthetic (e.g., Ultra-Luxury vs. SaaS Dashboard), and requires **verifiable execution receipts**.
 
 ---
 
-## 1. First-Run Companion Skill Bootstrap (Mandatory Pre-Flight)
+## 1. Step 0: Dynamic Skill Finder Test & Auto-Bootstrap (Mandatory First Action)
 
-Before scaffolding or designing components, verify whether the 5 companion design skills exist in the active agent's global or project skill directories (`~/.gemini/config/skills/`, `~/.claude/skills/`, `~/.codex/skills/`, `~/.opencode/skills/`, `~/.agents/skills/`, `.agents/skills/`):
+Run this Skill Finder check immediately on the initial prompt before proposing a plan or writing any code:
 
-| Companion Skill | Repo / Source | Role in Next.js Pipeline |
-| :--- | :--- | :--- |
-| **`hallmark`** | `Nutlope/hallmark` | Non-waivable design floor, material direction, and automated `sloplint.mjs` verification |
-| **`unslop`** | `heydamir/unslop` | 9-pass craftsmanship redline (spacing, color, icons, copy, type, layout, details, visuals, motion) |
-| **`hairline-create`**, **`hairline-adopt`** | `lucasmarkes/hairline` | Pointer-reactive isometric line illustrations & interactive brand/logo SVG figures |
-| **`astryx`** | `meta/astryx` | Meta's accessible React 19 / StyleX design system & component invariants |
-
-### Auto-Install Command (Run Once on First Use if Missing)
 ```bash
-# Detect missing companion skills across standard agent paths
+# 1. Inventory all installed design & UX skills across every agent directory
+for d in \
+  "$HOME/.gemini/config/skills" \
+  "$HOME/.claude/skills" \
+  "$HOME/.codex/skills" \
+  "$HOME/.opencode/skills" \
+  "$HOME/.agents/skills" \
+  ".agents/skills" \
+  ".claude/skills"; do
+  [ -d "$d" ] && echo "=== $d ===" && ls "$d" 2>/dev/null
+done
+
+# 2. Auto-install missing core companion skills on first run
 check_skill() {
   local name="$1"
   for dir in \
@@ -33,71 +37,51 @@ check_skill() {
   return 1
 }
 
-install_if_missing() {
-  local skill_name="$1"
-  local package_repo="$2"
-  if ! check_skill "$skill_name"; then
-    echo "Installing companion skill: $package_repo..."
-    npx --yes skills add "$package_repo" --skill '*' -g -y || \
-      echo "⚠️  Offline or npx unavailable; skipping auto-install for $package_repo and continuing with built-in system."
+for pkg in "Nutlope/hallmark:hallmark" "heydamir/unslop:unslop" "lucasmarkes/hairline:hairline-create" "meta/astryx:astryx"; do
+  repo="${pkg%%:*}"; skill="${pkg##*:}"
+  if ! check_skill "$skill"; then
+    echo "Installing missing companion skill: $repo..."
+    npx --yes skills add "$repo" --skill '*' -g -y || \
+      echo "⚠️  Offline or npx unavailable; continuing with built-in system for $repo."
   fi
-}
-
-install_if_missing "hallmark" "Nutlope/hallmark"
-install_if_missing "unslop" "heydamir/unslop"
-install_if_missing "hairline-create" "lucasmarkes/hairline"
-install_if_missing "astryx" "meta/astryx"
+done
 ```
 
 ---
 
-## 2. Multi-Skill Orchestration Pipeline for Next.js
+## 2. Smart Aesthetic & Stack Skill Router
 
-```
-                     ┌───────────────────────────────────────────┐
-                     │      beeclue-next-theme (Orchestrator)    │
-                     └─────────────────────┬─────────────────────┘
-                                           │
-       ┌───────────────────┬───────────────┼───────────────┬───────────────────┐
-       ▼                   ▼               ▼               ▼                   ▼
-    astryx             hallmark     hairline-create /   unslop           Design Critic
-  (React 19 /       (Design Floor &  hairline-adopt   (9-Pass Redline   (100-Pt Rubric &
-   Components)       Materiality)   (Interactive SVG)  Polish Audit)     sloplint.mjs)
-```
+Do **NOT** blindly mix conflicting UI systems. After discovering installed skills, select and announce the **Active Skill Stack** based on the user's industry and aesthetic goal:
 
-### Phase 1: Design Floor & System Architecture (`hallmark` + `astryx`)
-1. **Load `hallmark/SKILL.md` ("The Floor")**:
-   - Route every color and font through `:root` tokens in `src/app/globals.css` (zero literal `#hex` or `font-family` outside tokens).
-   - Never use `transition: all`; never animate `width`, `height`, `top`, or `left`.
-   - Enforce `overflow-x: clip` on `html` and `body` (never `100vw`).
-   - Use `minmax(0, 1fr)` on image-bearing grid tracks; add `overflow-wrap: break-word; min-width: 0` on display headlines.
-   - Ensure hero headline, one concise sentence, and primary CTA are visible at `1280×800` without scrolling.
-   - Zero invented metrics, fake testimonials, or unverified logo walls.
-2. **Consult `astryx/SKILL.md` (React 19 / Component Rigor)**:
-   - When building component-heavy SaaS dashboards, enterprise portals, or when Astryx is selected: install `@astryxdesign/core` + `@astryxdesign/cli` (`npm i -g @astryxdesign/cli` if missing) and start from `astryx build` / `astryx template` / `astryx component`.
-   - Even when using Tailwind + Motion-Primitives, enforce Astryx's invariants: semantic component primitives, clean `isOpen`/`isDisabled` boolean APIs, `:focus-visible` outlines, and zero unstyled `<div>`/`<span>` wrapper sprawl.
+| Project Profile | Active Companion Skills | Explicitly Skipped & Why |
+| :--- | :--- | :--- |
+| **Ultra-Luxury / Editorial / Jewelry / Architecture / Hospitality** | **`hallmark`** (Material theme + Floor + `sloplint`) + **`unslop`** (Quiet chrome + 9-pass redline) + **`hairline-create` / `hairline-adopt`** (Fine-line isometric hero/brand vectors) + **`emil-design-eng`** / **`apple-design`** (if installed, spring physics & restraint) | **Skip `astryx`**: Meta's Astryx is an enterprise React component kit that pulls luxury editorial sites toward corporate admin dashboards. |
+| **SaaS Platform / Developer Tool / Enterprise Dashboard** | **`astryx`** (`@astryxdesign/core` + `@astryxdesign/cli` if React/StyleX selected) + **`hallmark`** (Floor + `sloplint`) + **`unslop`** (9-pass redline) + **`hairline-create`** (interactive technical diagrams) | Keep `astryx` isolated from bespoke marketing heroes if pairing with custom Tailwind landing sections. |
 
-### Phase 2: Bespoke Isometric Figures (`hairline-create` / `hairline-adopt`)
-1. When a hero visual, empty state, technical diagram, or client brand mark benefits from interactive isometric line art (instead of generic SVG blobs):
-   - Use **`hairline-create`** to synthesize a pointer-reactive figure on `@lucasmarkes/hairline`'s `kernel.js` engine.
-   - Use **`hairline-adopt`** when the user supplies an `.svg` logo or diagram to rebuild it as an interactive isometric figure.
-2. Mount cleanly inside a Next.js Client Component (or sandboxed `<iframe title="..." />` / `bench.html` bundle) preserving `prefers-reduced-motion: reduce`.
+---
 
-### Phase 3: 9-Pass Craftsmanship Redline (`unslop`)
-Before finalizing the build, read `unslop/SKILL.md` and execute the 9 passes in strict order:
-1. **Spacing**: Establish clean vertical rhythm and generous negative space first.
-2. **Color**: Quiet tinted neutrals with a single deliberate accent moment.
-3. **Icons**: Zero emoji labels; replace generic blobs with razor-thin icons (`stroke-[1.25]`–`stroke-[1.5]`).
-4. **Copy**: Short, product-specific copy before locking font sizes.
-5. **Typography**: Scale and line-height calibrated to actual copy length.
-6. **Layout**: Asymmetric 60/40 splits and clean bento grids; zero nested cards-inside-cards.
-7. **Details**: Consistent radii, crisp hairline borders, explicit `:focus-visible` states.
-8. **Visuals**: One focal visual (curated Unsplash photograph or Hairline isometric figure) surrounded by calm space.
-9. **Motion**: Purposeful, restrained transitions (`Motion-Primitives`) honoring `prefers-reduced-motion`.
+## 3. Mandatory Read + Conflict Resolution Rules
 
-### Phase 4: Automated Slop Verification (`sloplint.mjs` + Design Critic)
-1. Locate `hallmark/scripts/sloplint.mjs` and run it against the rendered Next.js build when Node & local server/HTML are available:
-   ```bash
-   node <hallmark-skill-dir>/scripts/sloplint.mjs http://localhost:3000 --render
-   ```
-2. Resolve every `FAIL` and `REFLEX` finding before running the final **Independent Design Critic** ($\ge 90/100$).
+1. **Actually Read the Active Skills**: Before writing `globals.css` or page components, read the installed `SKILL.md` files for **`hallmark`**, **`unslop`**, and (when generating vector illustrations) **`hairline-create`**.
+2. **Resolve Rule Conflicts Explicitly**:
+   - **Hallmark's Floor wins** on CSS & layout hygiene: `:root` tokens only, no `transition: all`, no animating `width`/`height`/`top`/`left`, `overflow-x: clip` on `html` & `body`, `minmax(0, 1fr)` on image grids, `:focus-visible`, `prefers-reduced-motion`, 1280×800 hero visibility, zero invented testimonials/metrics.
+   - **Eyebrows & Tracked Labels**: Follow Hallmark's rule (*no tracked-uppercase eyebrow spam above headings*) by default for ultra-luxury restraint; if a specific UI element intentionally uses an uppercase index label, document it explicitly in Hallmark's CSS stamp waiver line.
+
+---
+
+## 4. Mandatory Execution Receipts (Proof Before Certification)
+
+You MUST produce these concrete receipts in your build & QA output—never check off companion skills without running them:
+
+1. **Receipt 1 — Skill Finder Summary**: List the discovered skill paths and the chosen Active Skill Stack (plus skipped skills & why).
+2. **Receipt 2 — Hallmark Picks, CSS Stamp & `sloplint.mjs` Output**:
+   - Include Hallmark's **Picks block** and top CSS stamp comment (`/* Hallmark: ... */`) in `src/app/globals.css`.
+   - Run Hallmark's automated linter against the running Next.js app or built HTML and verify zero `FAIL`s:
+     ```bash
+     HALLMARK_DIR=$(dirname "$(ls -1 "$HOME/.gemini/config/skills/hallmark/SKILL.md" "$HOME/.claude/skills/hallmark/SKILL.md" "$HOME/.codex/skills/hallmark/SKILL.md" "$HOME/.opencode/skills/hallmark/SKILL.md" "$HOME/.agents/skills/hallmark/SKILL.md" 2>/dev/null | head -n 1)")
+     node "$HALLMARK_DIR/scripts/sloplint.mjs" http://localhost:3000 --render
+     ```
+3. **Receipt 3 — Unslop 9-Pass Redline Receipt**:
+   - After first render, write Unslop's 5-line **Direction** (Product, Character, World, Color Moment, Signature Detail), list every observed slop tell, and apply the **9 ordered passes** (`Spacing → Color → Icons → Copy → Typography → Layout → Details → Visuals → Motion`).
+4. **Receipt 4 — Hairline Validation Receipt** *(when bespoke isometric figures or SVG marks are included)*:
+   - Build via `hairline-create` / `hairline-adopt` and verify with `validate.mjs` / `look.mjs` before embedding.

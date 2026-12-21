@@ -1,23 +1,27 @@
-# Companion Design Skills Bootstrap & Multi-Skill Orchestration (WooCommerce)
+# Companion Design Skills Finder, Smart Router & Execution Receipts (WooCommerce)
 
-This blueprint makes **`beeclue-woocommerce-theme`** self-bootstrapping wherever it is installed (Antigravity, Claude Code, Codex, OpenCode, Cursor). On first use, it ensures all companion design skills are installed and orchestrates them alongside BeeClue's WordPress/WooCommerce engine.
+This blueprint ensures **`beeclue-woocommerce-theme`** never passively skips companion design skills. On **Step 0** of every initial prompt, it discovers all installed design skills, auto-installs missing ones, routes the right stack for WordPress/WooCommerce, and requires **verifiable execution receipts**.
 
 ---
 
-## 1. First-Run Companion Skill Bootstrap (Mandatory Pre-Flight)
+## 1. Step 0: Dynamic Skill Finder Test & Auto-Bootstrap (Mandatory First Action)
 
-Before scaffolding theme files, verify whether the 5 companion design skills exist in the active agent's global or project skill directories (`~/.gemini/config/skills/`, `~/.claude/skills/`, `~/.codex/skills/`, `~/.opencode/skills/`, `~/.agents/skills/`, `.agents/skills/`):
+Run this Skill Finder check immediately on the initial prompt before proposing a plan or scaffolding theme files:
 
-| Companion Skill | Repo / Source | Role in WooCommerce Pipeline |
-| :--- | :--- | :--- |
-| **`hallmark`** | `Nutlope/hallmark` | Non-waivable CSS/layout floor, material direction, and automated `sloplint.mjs` verification |
-| **`unslop`** | `heydamir/unslop` | 9-pass craftsmanship redline (spacing, color, icons, copy, type, layout, details, visuals, motion) |
-| **`hairline-create`**, **`hairline-adopt`** | `lucasmarkes/hairline` | Pointer-reactive isometric line illustrations & interactive brand/logo SVG figures |
-| **`astryx`** | `meta/astryx` | Design-system token discipline, accessible state conventions, zero literal `#hex`/`px` bloat |
-
-### Auto-Install Command (Run Once on First Use if Missing)
 ```bash
-# Detect missing companion skills across standard agent paths
+# 1. Inventory all installed design & UX skills across every agent directory
+for d in \
+  "$HOME/.gemini/config/skills" \
+  "$HOME/.claude/skills" \
+  "$HOME/.codex/skills" \
+  "$HOME/.opencode/skills" \
+  "$HOME/.agents/skills" \
+  ".agents/skills" \
+  ".claude/skills"; do
+  [ -d "$d" ] && echo "=== $d ===" && ls "$d" 2>/dev/null
+done
+
+# 2. Auto-install missing core companion skills on first run
 check_skill() {
   local name="$1"
   for dir in \
@@ -33,64 +37,49 @@ check_skill() {
   return 1
 }
 
-install_if_missing() {
-  local skill_name="$1"
-  local package_repo="$2"
-  if ! check_skill "$skill_name"; then
-    echo "Installing companion skill: $package_repo..."
-    npx --yes skills add "$package_repo" --skill '*' -g -y || \
-      echo "⚠️  Offline or npx unavailable; skipping auto-install for $package_repo and continuing with built-in system."
+for pkg in "Nutlope/hallmark:hallmark" "heydamir/unslop:unslop" "lucasmarkes/hairline:hairline-create" "meta/astryx:astryx"; do
+  repo="${pkg%%:*}"; skill="${pkg##*:}"
+  if ! check_skill "$skill"; then
+    echo "Installing missing companion skill: $repo..."
+    npx --yes skills add "$repo" --skill '*' -g -y || \
+      echo "⚠️  Offline or npx unavailable; continuing with built-in system for $repo."
   fi
-}
-
-install_if_missing "hallmark" "Nutlope/hallmark"
-install_if_missing "unslop" "heydamir/unslop"
-install_if_missing "hairline-create" "lucasmarkes/hairline"
-install_if_missing "astryx" "meta/astryx"
+done
 ```
 
 ---
 
-## 2. Multi-Skill Orchestration Pipeline for WooCommerce Themes
+## 2. Smart Aesthetic & Stack Skill Router (WordPress / WooCommerce)
 
-```
-                  ┌──────────────────────────────────────────────────┐
-                  │     beeclue-woocommerce-theme (Orchestrator)     │
-                  └────────────────────────┬─────────────────────────┘
-                                           │
-       ┌───────────────────┬───────────────┼───────────────┬───────────────────┐
-       ▼                   ▼               ▼               ▼                   ▼
-    hallmark            astryx      hairline-create /   unslop          sloplint.mjs &
-  (Design Floor &    (Token & A11y   hairline-adopt   (9-Pass Redline   Design Critic
-   Materiality)       Invariants)   (Hero/Brand SVG)   Polish Audit)    (>= 90 Score)
-```
+| Project Profile | Active Companion Skills | Explicitly Skipped & Why |
+| :--- | :--- | :--- |
+| **Ultra-Luxury / Editorial / Artisanal WooCommerce Flagship** | **`hallmark`** (Material theme + CSS Floor + `sloplint --render`) + **`unslop`** (Quiet chrome + 9-pass redline) + **`hairline-create` / `hairline-adopt`** (Isometric craft/brand SVG partial `template-parts/ui/hairline-figure.php`) + **`emil-design-eng`** / **`ui-ux-pro-max`** (if installed) | **Skip `astryx` runtime**: Astryx is React 19 + StyleX only and incompatible with WordPress PHP templates (keep only semantic token/ARIA discipline). |
 
-### Phase 1: Token Discipline & Design Floor (`hallmark` + `astryx`)
-1. **Enforce `hallmark/SKILL.md` ("The Floor")** inside `style.css` and `woocommerce.css`:
-   - Every color and font declared in `:root` 5-layer tokens (zero literal `#hex` or `font-family` declarations outside `:root`).
-   - Never use `transition: all`; never animate `width`, `height`, `top`, or `left`.
-   - Set `overflow-x: clip` on `html` and `body` (never `100vw`).
-   - Use `minmax(0, 1fr)` on image-bearing product grids and editorial split tracks; add `overflow-wrap: break-word; min-width: 0` on display headlines.
-   - Instant `:focus-visible` outlines and `@media (prefers-reduced-motion: reduce)` fallbacks.
-   - Hero headline, concise sentence, and primary CTA visible at `1280×800` without scrolling.
-   - Zero invented review counts, fake urgency counters, or placeholder logo walls.
-2. **Apply `astryx` System Invariants** to PHP/CSS Components:
-   - Although WordPress PHP themes do not import React packages directly, enforce Astryx's structural rigor: token-driven spacing/colors, explicit boolean/ARIA state attributes (`aria-expanded`, `aria-hidden`, `aria-checked`), and zero unstyled wrapper spam.
+---
 
-### Phase 2: Interactive Isometric Brand & Feature Figures (`hairline-create` / `hairline-adopt`)
-1. For artisanal/editorial brand storytelling chapters, shipping/care diagrams, empty-cart states, or converting a client's `.svg` logo into an interactive centerpiece:
-   - Invoke **`hairline-create`** (new concept) or **`hairline-adopt`** (existing `.svg` mark).
-   - Output via a self-contained partial `template-parts/ui/hairline-figure.php` (using `kernel.js` or a sandboxed figure container) with `prefers-reduced-motion` support.
+## 3. Mandatory Read + Conflict Resolution Rules
 
-### Phase 3: 9-Pass Craftsmanship Redline (`unslop`)
-Before scoring the finished WooCommerce storefront, read `unslop/SKILL.md` and audit `front-page.php`, `archive-product.php`, `single-product.php`, and `cart/drawer.php` across all 9 ordered passes:
-1. **Spacing** → 2. **Color** → 3. **Icons** → 4. **Copy** → 5. **Typography** → 6. **Layout** → 7. **Details** → 8. **Visuals** → 9. **Motion**.
-Eliminate any AI tells (purple gradients, emoji labels, glossy blobs, cards-inside-cards, uneven margins) before taking `screenshot.png`.
+1. **Actually Read the Active Skills**: Before authoring `style.css` and `front-page.php`, read the installed `SKILL.md` files for **`hallmark`**, **`unslop`**, and (when crafting interactive vector art) **`hairline-create`**.
+2. **Resolve Rule Conflicts Explicitly**:
+   - **Hallmark's Floor wins** on CSS hygiene: `:root` tokens only, no `transition: all`, no animating `width`/`height`/`top`/`left`, `overflow-x: clip` on `html` & `body`, `minmax(0, 1fr)` on product/editorial grids, `:focus-visible`, `prefers-reduced-motion`, 1280×800 hero visibility, zero invented reviews/metrics.
+   - **Eyebrows & Tracked Labels**: Follow Hallmark's rule (*no tracked-uppercase eyebrow spam above every heading*) by default for ultra-luxury restraint; if an editorial index label is intentionally used, document it as an explicit waiver in Hallmark's CSS stamp.
 
-### Phase 4: Automated Slop Verification (`sloplint.mjs` + Design Critic)
-1. When Node and a live/staging WordPress URL are reachable, run Hallmark's `sloplint.mjs` against the rendered storefront before capturing `screenshot.png`:
-   ```bash
-   SITE_URL=$(wp option get home --path=/path/to/site)
-   node <hallmark-skill-dir>/scripts/sloplint.mjs "$SITE_URL" --render
-   ```
-2. Fix any `FAIL` or `REFLEX` issues, then finalize with the **Independent Design Critic** ($\ge 90/100$).
+---
+
+## 4. Mandatory Execution Receipts (Proof Before Certification)
+
+You MUST produce these concrete receipts before taking `screenshot.png` and certifying:
+
+1. **Receipt 1 — Skill Finder Summary**: Discovered skills list + Active Skill Stack (noting `astryx` skipped for PHP/WordPress).
+2. **Receipt 2 — Hallmark Picks, CSS Stamp & `sloplint.mjs` Output**:
+   - Include Hallmark's **Picks block** and top CSS stamp comment (`/* Hallmark: ... */`) in `style.css`.
+   - Run Hallmark's automated linter against the live/staging WordPress homepage and verify zero `FAIL`s:
+     ```bash
+     SITE_URL=$(wp option get home --path=/path/to/site)
+     HALLMARK_DIR=$(dirname "$(ls -1 "$HOME/.gemini/config/skills/hallmark/SKILL.md" "$HOME/.claude/skills/hallmark/SKILL.md" "$HOME/.codex/skills/hallmark/SKILL.md" "$HOME/.opencode/skills/hallmark/SKILL.md" "$HOME/.agents/skills/hallmark/SKILL.md" 2>/dev/null | head -n 1)")
+     node "$HALLMARK_DIR/scripts/sloplint.mjs" "$SITE_URL" --render
+     ```
+3. **Receipt 3 — Unslop 9-Pass Redline Receipt**:
+   - After first render, write Unslop's 5-line **Direction**, list observed slop signs across `front-page.php`, `archive-product.php`, `single-product.php`, and `cart/drawer.php`, and execute the **9 ordered passes** (`Spacing → Color → Icons → Copy → Typography → Layout → Details → Visuals → Motion`).
+4. **Receipt 4 — Hairline Validation Receipt** *(when isometric figures or adopted client `.svg` marks are embedded)*:
+   - Verify with `validate.mjs` / `look.mjs` before embedding in `template-parts/ui/hairline-figure.php`.

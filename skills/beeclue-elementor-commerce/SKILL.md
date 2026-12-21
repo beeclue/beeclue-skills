@@ -77,9 +77,14 @@ wp option update elementor_experiment-e_optimized_css_loading active --path=/pat
 wp option update elementor_experiment-e_font_icon_svg active --path=/path/to/site
 ```
 
-### 1.4 First-Run Companion Design Skills Bootstrap (Mandatory)
-Whenever `beeclue-elementor-commerce` is invoked for the first time in any environment (Antigravity, Claude Code, Codex, OpenCode, Cursor), verify that the 5 companion design skills (`hallmark`, `unslop`, `hairline-create`, `hairline-adopt`, `astryx`) are installed and auto-install any missing ones (consult [references/design-skills-orchestration.md](references/design-skills-orchestration.md)):
+### 1.4 Step 0: Dynamic Skill Finder Test, Smart Router & Auto-Bootstrap (Mandatory)
+On every initial prompt, **before proposing a plan or scaffolding theme files**, inventory all installed design/UX skills across agent directories, auto-install any missing companion skills (`hallmark`, `unslop`, `hairline-create`, `hairline-adopt`, `astryx`), select the **Active Skill Stack**, and **actually read** the active `SKILL.md` files (consult [references/design-skills-orchestration.md](references/design-skills-orchestration.md)):
 ```bash
+# 1. Skill Finder Inventory
+for d in "$HOME/.gemini/config/skills" "$HOME/.claude/skills" "$HOME/.codex/skills" "$HOME/.opencode/skills" "$HOME/.agents/skills" ".agents/skills" ".claude/skills"; do
+  [ -d "$d" ] && echo "=== $d ===" && ls "$d" 2>/dev/null
+done
+# 2. Auto-install missing core companion skills on first run
 for pkg in "Nutlope/hallmark:hallmark" "heydamir/unslop:unslop" "lucasmarkes/hairline:hairline-create" "meta/astryx:astryx"; do
   repo="${pkg%%:*}"; skill="${pkg##*:}"
   if [ ! -f "$HOME/.gemini/config/skills/$skill/SKILL.md" ] && [ ! -f "$HOME/.claude/skills/$skill/SKILL.md" ] && [ ! -f "$HOME/.codex/skills/$skill/SKILL.md" ] && [ ! -f "$HOME/.opencode/skills/$skill/SKILL.md" ] && [ ! -f "$HOME/.agents/skills/$skill/SKILL.md" ]; then
@@ -87,6 +92,8 @@ for pkg in "Nutlope/hallmark:hallmark" "heydamir/unslop:unslop" "lucasmarkes/hai
   fi
 done
 ```
+- **Smart Aesthetic & Stack Router**: Lock in `hallmark` + `unslop` + `hairline-create`/`hairline-adopt` (+ `emil-design-eng`/`ui-ux-pro-max` if found). **Explicitly skip `astryx` runtime** for WordPress PHP / Free Elementor templates (and for ultra-luxury storefronts).
+- **Conflict Rule**: Hallmark's Floor (`:root`/Kit tokens, no `transition: all`, `overflow-x: clip`, `minmax(0, 1fr)`, 1280×800 hero visibility, no tracked-uppercase eyebrow spam unless waived in CSS stamp) overrides overlapping defaults.
 
 ---
 
@@ -145,7 +152,7 @@ Execute these 26 steps in sequence for every store build:
 [AUTOMATED SEEDING & CONTENT]
 22. Scaffold bundled export-ready JSON templates in assets/elementor-templates/ (Consult references/elementor/bundled-templates.md)
 23. Seed reusable Elementor Section Templates into elementor_library via WP-CLI (Consult references/elementor/template-seeding-wpcli.md)
-24. Construct Front Page using seeded Elementor sections, configure primary menus, and capture live homepage theme screenshot.png (1200x900 in theme root; consult references/elementor/theme-screenshot.md)
+24. Construct Front Page using seeded Elementor sections, configure primary menus, output complete technical SEO (`inc/seo.php` — consult references/quality/seo-schema.md), and capture live homepage theme screenshot.png (1200x900 in theme root; consult references/elementor/theme-screenshot.md)
 
 [QUALITY & VERIFICATION GATES]
 25. Execute `unslop` 9-pass craftsmanship redline, Hallmark `sloplint.mjs`, and Anti-Generic Design Linter (Consult references/design-skills-orchestration.md & references/design/anti-generic-linter.md)
@@ -216,6 +223,7 @@ Scaffold inside `wp-content/themes/beeclue-{random-word}-theme/`:
 - `functions.php`: Theme setup, Elementor hooks, local font preload, widget registration, and AJAX cart endpoints.
 - `page.php`: Unconstrained container executing `the_content()` for Elementor pages.
 - `template-elementor.php`: Full-width canvas template option for landing pages.
+- `inc/seo.php`: Per-page meta titles/descriptions, canonicals, Open Graph & Twitter tags, full-taxonomy `BreadcrumbList`, `FAQPage`, `Product`/`Organization` JSON-LD (Consult [references/quality/seo-schema.md](references/quality/seo-schema.md)).
 - `inc/elementor/`:
   - `class-elementor-support.php`: Theme setup, Kit sync, and customizer controls.
   - `class-elementor-widgets.php`: Widget manager registering bespoke widgets.
@@ -335,15 +343,17 @@ Consult [references/commerce/cart-checkout.md](references/commerce/cart-checkout
 ## 13. QUALITY ASSURANCE, ANTI-GENERIC LINTER & DESIGN CRITIC
 
 1. **Anti-Generic Linter**: Check build against the 10 clichés in [references/design/anti-generic-linter.md](references/design/anti-generic-linter.md) (no purple gradients, no card spam, no inline style bloat).
-2. **Independent Design Critic**: Score build against the 100-point rubric in [references/quality/design-critic.md](references/quality/design-critic.md). Score $\ge 90$ certifies **Production-Ready**.
+2. **Technical SEO Audit**: Implement [references/quality/seo-schema.md](references/quality/seo-schema.md) (`inc/seo.php`) and run `python3 scripts/audit-seo.py --url ...` across Home, Shop, Product, and FAQ routes.
+3. **Accessibility & Global Legal Compliance Gate**: Enforce WCAG 2.1/2.2 AA ([references/quality/a11y-wcag.md](references/quality/a11y-wcag.md)) and GDPR, PIPEDA, Quebec Law 25, CCPA/CPRA, CASL, ADA/AODA/EAA ([references/quality/compliance-legal.md](references/quality/compliance-legal.md)), and run `python3 scripts/audit-compliance.py --url ...`.
+4. **Independent Design Critic**: Score build against the 100-point rubric in [references/quality/design-critic.md](references/quality/design-critic.md). Score $\ge 90$ certifies **Production-Ready**.
 
 ---
 
 ## 14. VERIFICATION CHECKLIST
 
 - [ ] Industry and Color Theme explicitly confirmed by user before scaffolding (NEVER assumed).
-- [ ] Companion design skills (`hallmark`, `unslop`, `hairline-create`, `hairline-adopt`, `astryx`) verified/installed on first run and orchestrated across build & QA (consult references/design-skills-orchestration.md).
-- [ ] Hallmark Design Floor & `sloplint.mjs` passed and `unslop` 9-pass redline executed before certification.
+- [ ] Step 0 Skill Finder Test executed: discovered skill inventory + Active Skill Stack reported (noting `astryx` skipped for PHP/Elementor; consult references/design-skills-orchestration.md).
+- [ ] Execution Receipts captured: Hallmark Picks + CSS stamp + real `sloplint.mjs --render` pass output, Unslop 5-line Direction + 9-pass redline diff, and Hairline `validate.mjs`/`look.mjs` output (when isometric vector figures are included).
 - [ ] 100% Free Elementor compatibility verified (Zero Elementor Pro dependency).
 - [ ] Elementor modern performance experiments enabled via WP-CLI (Containers, nested elements, optimized assets).
 - [ ] Local GDPR-compliant font preloading configured (`elementor/frontend/print_google_fonts` decoupled).
@@ -358,6 +368,8 @@ Consult [references/commerce/cart-checkout.md](references/commerce/cart-checkout
 - [ ] AJAX cart drawer updates quantities dynamically with nonce verification.
 - [ ] Free shipping progress bar calculates remaining balance and triggers celebration state.
 - [ ] Sticky PDP buy bar activates smoothly on scroll.
+- [ ] Complete Technical SEO suite in `inc/seo.php`: unique per-page `<title>`, `<meta name="description">`, `<link rel="canonical">`, Open Graph (`og:*`), Twitter Cards, full-taxonomy `BreadcrumbList`, paired `FAQPage` accordion + JSON-LD, and SEO-plugin conflict guard (verified with `scripts/audit-seo.py`).
+- [ ] Accessibility & Global Privacy Compliance verified (WCAG 2.1/2.2 AA, ADA/AODA/EAA, GDPR, PIPEDA, Law 25, CCPA/CPRA, CASL; `/privacy-policy`, `/terms`, `/accessibility` created; `scripts/audit-compliance.py` passed).
 - [ ] Theme slug follows strict codename rule: beeclue-{random-word}-theme (NEVER named after the website/brand).
 - [ ] Any custom WordPress plugin created uses `Plugin Name: Beeclue ...`, includes `Created by Beeclue.` in `Description`, and credits `Author: Beeclue` with `Author URI: https://beeclue.com`.
 - [ ] Live homepage screenshot captured and saved to theme root as screenshot.png (1200x900).

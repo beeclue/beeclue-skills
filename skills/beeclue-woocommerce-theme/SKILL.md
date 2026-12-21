@@ -68,9 +68,14 @@ vendor/bin/phpcs --standard=WordPress,WordPress-Extra /path/to/theme/
 ```
 - Recommend running PHP_CodeSniffer with WordPress Coding Standards (`WordPress-Core`, `WordPress-Extra`) against all generated PHP files to audit sanitization, escaping, and coding standards, complementing automated CSS unit-formatting checks.
 
-### 1.5 First-Run Companion Design Skills Bootstrap (Mandatory)
-Whenever `beeclue-woocommerce-theme` is invoked for the first time in any environment (Antigravity, Claude Code, Codex, OpenCode, Cursor), verify that the 5 companion design skills (`hallmark`, `unslop`, `hairline-create`, `hairline-adopt`, `astryx`) are installed and auto-install any missing ones (consult [references/design-skills-orchestration.md](references/design-skills-orchestration.md)):
+### 1.5 Step 0: Dynamic Skill Finder Test, Smart Router & Auto-Bootstrap (Mandatory)
+On every initial prompt, **before proposing a plan or scaffolding theme files**, inventory all installed design/UX skills across agent directories, auto-install any missing companion skills (`hallmark`, `unslop`, `hairline-create`, `hairline-adopt`, `astryx`), select the **Active Skill Stack**, and **actually read** the active `SKILL.md` files (consult [references/design-skills-orchestration.md](references/design-skills-orchestration.md)):
 ```bash
+# 1. Skill Finder Inventory
+for d in "$HOME/.gemini/config/skills" "$HOME/.claude/skills" "$HOME/.codex/skills" "$HOME/.opencode/skills" "$HOME/.agents/skills" ".agents/skills" ".claude/skills"; do
+  [ -d "$d" ] && echo "=== $d ===" && ls "$d" 2>/dev/null
+done
+# 2. Auto-install missing core companion skills on first run
 for pkg in "Nutlope/hallmark:hallmark" "heydamir/unslop:unslop" "lucasmarkes/hairline:hairline-create" "meta/astryx:astryx"; do
   repo="${pkg%%:*}"; skill="${pkg##*:}"
   if [ ! -f "$HOME/.gemini/config/skills/$skill/SKILL.md" ] && [ ! -f "$HOME/.claude/skills/$skill/SKILL.md" ] && [ ! -f "$HOME/.codex/skills/$skill/SKILL.md" ] && [ ! -f "$HOME/.opencode/skills/$skill/SKILL.md" ] && [ ! -f "$HOME/.agents/skills/$skill/SKILL.md" ]; then
@@ -78,6 +83,8 @@ for pkg in "Nutlope/hallmark:hallmark" "heydamir/unslop:unslop" "lucasmarkes/hai
   fi
 done
 ```
+- **Smart Aesthetic & Stack Router**: Lock in `hallmark` + `unslop` + `hairline-create`/`hairline-adopt` (+ `emil-design-eng`/`ui-ux-pro-max` if found). **Explicitly skip `astryx` runtime** for WordPress PHP templates (and for ultra-luxury storefronts).
+- **Conflict Rule**: Hallmark's Floor (`:root` tokens, no `transition: all`, `overflow-x: clip`, `minmax(0, 1fr)`, 1280×800 hero visibility, no tracked-uppercase eyebrow spam unless waived in CSS stamp) overrides overlapping defaults.
 
 ---
 
@@ -134,7 +141,7 @@ Execute these 26 steps in sequence for every store build:
 19. Implement single-product sticky buy bar, visual variant swatches, and catalog cards
 20. Implement AJAX slide-out cart drawer with dynamic free shipping progress bar & cross-sells
 21. Author native WordPress templates: front-page.php/template-home.php (7 chapters), home.php/index.php (editorial blog with pagination), single.php (article with author bio & comments), archive.php, page.php, comments.php, About, Contact, FAQ, 404, Search, plus optional `hairline-create`/`hairline-adopt` isometric figure partial (`template-parts/ui/hairline-figure.php`)
-22. Output dynamic JSON-LD SEO structured data (Consult references/quality/seo-schema.md)
+22. Output per-page meta titles/descriptions, canonicals, Open Graph & Twitter tags, full-taxonomy breadcrumbs, paired `FAQPage` accordion + JSON-LD, and `Product`/`Organization`/`WebSite` JSON-LD (Consult references/quality/seo-schema.md)
 
 [QUALITY & VERIFICATION GATES]
 23. Execute `unslop` 9-pass craftsmanship redline, Hallmark `sloplint.mjs`, and Anti-Generic Design Linter (Consult references/design-skills-orchestration.md)
@@ -611,11 +618,12 @@ Before certifying, scan the build against the 12 AI clichés in `references/desi
 - No "cards inside cards" claustrophobia.
 - No filler marketing buzzwords ("Elevate", "Discover Excellence").
 
-### 9.2 WCAG 2.1 AA Accessibility Gate
-- Keyboard focus trapped in all active drawers/modals.
-- Screen reader live announcements (`#a11y-live-status` with `aria-live="polite"`).
-- Minimum `44x44px` interactive touch targets.
-- Text contrast $\ge 4.5:1$ for body and $\ge 3.0:1$ for headings.
+### 9.2 WCAG 2.1/2.2 AA & Legal Compliance Gate (ADA, AODA, EAA, GDPR, PIPEDA, Law 25, CCPA/CPRA, CASL)
+Consult `references/quality/a11y-wcag.md` and `references/quality/compliance-legal.md`:
+- Keyboard focus trapped in all active drawers/modals, `:focus-visible` preserved, `prefers-reduced-motion` supported.
+- Screen reader live announcements (`#a11y-live-status` with `aria-live="polite"`), minimum `44x44px` touch targets, contrast $\ge 4.5:1$ body / $\ge 3.0:1$ headings.
+- Privacy & Anti-Spam: Consent-gate analytics/pixels (equal-prominence `Reject All`/`Accept All`), host fonts locally, ban pre-checked opt-in boxes (GDPR/CASL), state purpose & Privacy Officer contact (PIPEDA/Law 25), respect `navigator.globalPrivacyControl` + `"Your Privacy Choices"` link (CCPA/CPRA), and deploy `/privacy-policy`, `/terms`, `/accessibility`.
+- Run automated compliance verification: `python3 scripts/audit-compliance.py --url "$SITE_URL/" "$SITE_URL/shop/" "$SITE_URL/checkout/"`.
 
 ### 9.3 Core Web Vitals Performance Gate
 - Target: 90+ PageSpeed score.
@@ -680,8 +688,8 @@ google-chrome --headless=new --disable-gpu --no-sandbox --window-size=1200,900 -
 ## 11. VERIFICATION CHECKLIST
 
 - [ ] Industry and Color Theme explicitly confirmed by user before scaffolding (NEVER assumed).
-- [ ] Companion design skills (`hallmark`, `unslop`, `hairline-create`, `hairline-adopt`, `astryx`) verified/installed on first run and orchestrated across build & QA (consult references/design-skills-orchestration.md).
-- [ ] Hallmark Design Floor & `sloplint.mjs` passed and `unslop` 9-pass redline executed before certification.
+- [ ] Step 0 Skill Finder Test executed: discovered skill inventory + Active Skill Stack reported (noting `astryx` skipped for PHP/WordPress; consult references/design-skills-orchestration.md).
+- [ ] Execution Receipts captured: Hallmark Picks + CSS stamp + real `sloplint.mjs --render` pass output, Unslop 5-line Direction + 9-pass redline diff, and Hairline `validate.mjs`/`look.mjs` output (when isometric vector figures are included).
 - [ ] Quantitative Brand DNA (0–100) established before writing code.
 - [ ] Machine-readable Design Contract emitted and respected by all templates.
 - [ ] 5-layer CSS tokens declared in `style.css` without invalid syntax spacing (e.g., `2.5rem`, `150ms`).
@@ -698,7 +706,8 @@ google-chrome --headless=new --disable-gpu --no-sandbox --window-size=1200,900 -
 - [ ] Free shipping progress bar calculates remaining balance and triggers celebration state.
 - [ ] Keyboard focus trapped in modal overlays and dismissed via `Escape` key.
 - [ ] Assistive technologies alerted via `aria-live="polite"` region.
-- [ ] Complete JSON-LD SEO structured data rendered in `wp_head`.
+- [ ] Complete Technical SEO suite in `inc/seo.php`: unique per-page `<title>`, `<meta name="description">`, `<link rel="canonical">`, Open Graph (`og:*`), Twitter Cards, full-taxonomy `BreadcrumbList`, paired `FAQPage` accordion + JSON-LD, and SEO-plugin conflict guard (verified with `scripts/audit-seo.py`).
+- [ ] Accessibility & Global Privacy Compliance verified (WCAG 2.1/2.2 AA, ADA/AODA/EAA, GDPR, PIPEDA, Law 25, CCPA/CPRA, CASL; `/privacy-policy`, `/terms`, `/accessibility` created; `scripts/audit-compliance.py` passed).
 - [ ] Footer newsletter integration: Supports EmailOctopus or Mailchimp plugin with customizer toggles (`beeclue_footer_show_newsletter`, `beeclue_newsletter_provider`) and bespoke theme token styling.
 - [ ] Multi-style checkout architecture: Supports selectable layout styles (split-screen, wizard, accordion) and distraction-free enclosed chrome via Customizer (`beeclue_checkout_style`, `beeclue_checkout_distraction_free`) with WCAG AA step semantics.
 - [ ] Theme slug follows strict codename rule: beeclue-{random-word}-theme (NEVER named after the website/brand).

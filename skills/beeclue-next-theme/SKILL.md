@@ -50,9 +50,14 @@ node -v && npm -v
 ```
 - Ensure Node.js 18.18+ or 20+ is active.
 
-### 1.1b First-Run Companion Design Skills Bootstrap (Mandatory)
-Whenever `beeclue-next-theme` is invoked for the first time in any environment (Antigravity, Claude Code, Codex, OpenCode, Cursor), verify that the 5 companion design skills (`hallmark`, `unslop`, `hairline-create`, `hairline-adopt`, `astryx`) are installed and auto-install any missing ones (consult [references/design-skills-orchestration.md](references/design-skills-orchestration.md)):
+### 1.1b Step 0: Dynamic Skill Finder Test, Smart Router & Auto-Bootstrap (Mandatory)
+On every initial prompt, **before proposing a plan or writing code**, inventory all installed design/UX skills across agent directories, auto-install any missing companion skills (`hallmark`, `unslop`, `hairline-create`, `hairline-adopt`, `astryx`), select the stack-calibrated **Active Skill Stack**, and **actually read** the active `SKILL.md` files (consult [references/design-skills-orchestration.md](references/design-skills-orchestration.md)):
 ```bash
+# 1. Skill Finder Inventory
+for d in "$HOME/.gemini/config/skills" "$HOME/.claude/skills" "$HOME/.codex/skills" "$HOME/.opencode/skills" "$HOME/.agents/skills" ".agents/skills" ".claude/skills"; do
+  [ -d "$d" ] && echo "=== $d ===" && ls "$d" 2>/dev/null
+done
+# 2. Auto-install missing core companion skills on first run
 for pkg in "Nutlope/hallmark:hallmark" "heydamir/unslop:unslop" "lucasmarkes/hairline:hairline-create" "meta/astryx:astryx"; do
   repo="${pkg%%:*}"; skill="${pkg##*:}"
   if [ ! -f "$HOME/.gemini/config/skills/$skill/SKILL.md" ] && [ ! -f "$HOME/.claude/skills/$skill/SKILL.md" ] && [ ! -f "$HOME/.codex/skills/$skill/SKILL.md" ] && [ ! -f "$HOME/.opencode/skills/$skill/SKILL.md" ] && [ ! -f "$HOME/.agents/skills/$skill/SKILL.md" ]; then
@@ -60,6 +65,8 @@ for pkg in "Nutlope/hallmark:hallmark" "heydamir/unslop:unslop" "lucasmarkes/hai
   fi
 done
 ```
+- **Smart Aesthetic Router**: For **Ultra-Luxury / Editorial / Jewelry / Hospitality**, lock in `hallmark` + `unslop` + `hairline-create`/`hairline-adopt` (+ `emil-design-eng` if found) and **explicitly skip `astryx`** (Meta's Astryx looks like an enterprise dashboard, not quiet luxury). Reserve `astryx` for SaaS/technical dashboards.
+- **Conflict Rule**: Hallmark's Floor (`:root` tokens, no `transition: all`, `overflow-x: clip`, `minmax(0, 1fr)`, 1280×800 hero visibility, no tracked-uppercase eyebrow spam unless waived in CSS stamp) overrides overlapping defaults.
 
 ### 1.2 Empty Directory Detection & Auto-Scaffolding
 If the target directory is empty or lacks a `package.json`:
@@ -367,10 +374,11 @@ Consult `references/nextjs/app-router-architecture.md`, `references/nextjs/compo
 
 Consult `references/seo/metadata-architecture.md`, `references/seo/jsonld-schemas.md`, and `references/seo/internal-linking.md`:
 
-- **Next.js 15 Metadata API**: Descriptive titles with templates (`%s | Brand`), 150-char meta descriptions, OpenGraph, Twitter card, canonical tags.
+- **Next.js 15 Metadata API**: Unique per-route `<title>` (50–60 chars) and `<meta name="description">` (140–160 chars), OpenGraph (`og:*`), Twitter Cards (`twitter:*`), canonical tags.
 - **Dynamic Sitemaps & Robots**: Auto-generated in `src/app/sitemap.ts` and `src/app/robots.ts`.
 - **JSON-LD Schemas**: Dynamic injection of `Organization`, `WebSite`, `BreadcrumbList`, `FAQPage`, and industry entity (`ArchitecturalFirm`, `MedicalClinic`, `Restaurant`, `SoftwareApplication`).
 - **Internal Link Silo**: Structured breadcrumbs, topic hubs in footer, and contextual cross-links.
+- **Automated SEO Gate**: Run `python3 scripts/audit-seo.py --url ...` or `--sitemap ...` before certification to verify zero missing/duplicate meta tags, OG/Twitter tags, breadcrumbs, and valid JSON-LD.
 
 ---
 
@@ -407,7 +415,13 @@ Consult `references/design/anti-generic-linter.md` and `references/quality/desig
 - [ ] Concrete specifications instead of empty marketing buzzwords.
 - [ ] Law Firm builds: ZERO "referral-only" evidence presentations. Must embed actual inline demonstrative pictorials/exhibits rather than only outbound links or PDF download buttons.
 
-### 12.2 Design Critic 100-Point Evaluation
+### 12.2 Legal & Accessibility Compliance Gate (WCAG, ADA, AODA, EAA, GDPR, PIPEDA, Law 25, CCPA/CPRA, CASL)
+Consult [references/quality/compliance-legal.md](references/quality/compliance-legal.md):
+- Enforce WCAG 2.1/2.2 AA (`<html lang>`, skip link, `<main>`, `44x44px` tap targets, `:focus-visible`, `prefers-reduced-motion`, labeled forms, alt text) and generate `/privacy`, `/terms`, and `/accessibility`.
+- Consent-gate analytics/pixels (`Reject All` equal in prominence to `Accept All`), host fonts locally, ban pre-checked marketing opt-in boxes (GDPR + CASL), include Privacy Officer contact + collection purpose notice (PIPEDA / Law 25), and respect `navigator.globalPrivacyControl` + `"Your Privacy Choices"` link (CCPA/CPRA).
+- Run automated compliance check: `python3 scripts/audit-compliance.py --url http://localhost:3000` (or `--dir ./out`).
+
+### 12.3 Design Critic 100-Point Evaluation
 Evaluated across 11 vectors:
 1. Zero AI Cliché Enforcement (10 pts)
 2. Human Craft & Asymmetry (15 pts)
@@ -428,8 +442,8 @@ Score $< 80$ triggers mandatory revision; score $\ge 90$ certifies **Bespoke App
 ## 13. VERIFICATION CHECKLIST
 
 - [ ] Node.js verified and latest Next.js 15+ installed in empty directories.
-- [ ] Companion design skills (`hallmark`, `unslop`, `hairline-create`, `hairline-adopt`, `astryx`) verified/installed on first run and orchestrated across build & QA (consult references/design-skills-orchestration.md).
-- [ ] Hallmark Design Floor & `sloplint.mjs` passed and `unslop` 9-pass redline executed before certification.
+- [ ] Step 0 Skill Finder Test executed: discovered skill inventory + Active Skill Stack reported (with `astryx` skipped for ultra-luxury/editorial builds; consult references/design-skills-orchestration.md).
+- [ ] Execution Receipts captured: Hallmark Picks + CSS stamp + real `sloplint.mjs --render` pass output, Unslop 5-line Direction + 9-pass redline diff, and Hairline `validate.mjs`/`look.mjs` output (when isometric vector figures are included).
 - [ ] 21st.dev (`magic` MCP) & StitchMCP verified or user fallback confirmed.
 - [ ] Interactive discovery questionnaire completed with client.
 - [ ] Industry and Color Theme explicitly confirmed by user before scaffolding (NEVER assumed).
@@ -442,7 +456,9 @@ Score $< 80$ triggers mandatory revision; score $\ge 90$ certifies **Bespoke App
 - [ ] Razor-thin luxury icons used consistently.
 - [ ] Accessible FAQ accordion rendered with paired dynamic `FAQPage` JSON-LD schema.
 - [ ] Motion-Primitives animations (TextShimmer, InfiniteSlider, Magnetic) integrated while maintaining 95+ Core Web Vitals.
-- [ ] Next.js 15 Metadata API, dynamic `sitemap.ts`, and `robots.ts` configured.
+- [ ] Next.js 15 Metadata API, unique per-route meta titles/descriptions, OpenGraph/Twitter tags, canonicals, dynamic `sitemap.ts`, and `robots.ts` configured.
+- [ ] Breadcrumbs UI + `BreadcrumbList` JSON-LD on inner pages and `audit-seo.py` check passed with zero failures.
+- [ ] Accessibility & Global Privacy Compliance verified (WCAG 2.1/2.2 AA, ADA/AODA/EAA, GDPR, PIPEDA, Law 25, CCPA/CPRA, CASL; `/privacy`, `/terms`, `/accessibility` present; `scripts/audit-compliance.py` passed).
 - [ ] Mandatory Beeclue Tech attribution link with UTM tags present in footer.
 - [ ] For Law Firm builds: Demonstrative trial graphics, maps, and exhibits extracted and embedded inline with two-tier outcome captions (consult references/intelligence/industries/professional-services.md).
 - [ ] Design Critic score $\ge 90$ certified.

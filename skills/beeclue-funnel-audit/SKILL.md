@@ -257,8 +257,10 @@ Inspect code for performance bottlenecks:
 - Oversized uncompressed images, missing `next/image` or `loading="lazy"`, bloated external font imports, heavy render-blocking scripts, and layout shifts (CLS).
 - Report actual observed metrics, never simulated or invented Lighthouse scores.
 
-### 22. Accessibility (WCAG 2.1 AA) Audit
-Audit semantic HTML elements, keyboard tab navigation, visual focus states, color contrast ratios, form input labels (`aria-label`, `<label htmlFor>`), and image `alt` attributes. Prioritize issues directly impacting conversion.
+### 22. Accessibility (WCAG 2.1/2.2 AA) & Regulatory Compliance Audit (GDPR, PIPEDA, Law 25, CCPA/CPRA, CASL, ADA/AODA/EAA)
+Consult [references/frameworks/compliance-legal.md](references/frameworks/compliance-legal.md):
+- **Accessibility**: Audit semantic HTML elements (`<html lang>`, skip link, `<main>`), keyboard tab navigation, `:focus-visible` states, `prefers-reduced-motion`, color contrast ratios, form input labels (`aria-label`, `<label htmlFor>`), image `alt` attributes, and `/accessibility` statement link.
+- **Privacy & Anti-Spam Laws**: Check for unconsented tracking scripts before opt-in (GDPR/ePrivacy), equal-prominence `Reject All` / `Accept All` cookie banners, external Google Fonts CDN leaks, pre-checked marketing opt-ins (GDPR/CASL), collection-purpose notices & Privacy Officer contact (PIPEDA/Law 25), and `"Your Privacy Choices"` + GPC support (CCPA/CPRA). Run `python3 scripts/audit-compliance.py --url ...` (or `--dir ...`) when inspecting HTML/URLs.
 
 ### 23. Code Quality & Marketing Agility
 Evaluate how easily marketing and growth teams can iterate:

@@ -67,9 +67,14 @@ shopify theme check
 ```
 - Verifies Liquid syntax, accessibility, performance, and deprecated tags.
 
-### 1.4 First-Run Companion Design Skills Bootstrap (Mandatory)
-Whenever `beeclue-shopify-theme` is invoked for the first time in any environment (Antigravity, Claude Code, Codex, OpenCode, Cursor), verify that the 5 companion design skills (`hallmark`, `unslop`, `hairline-create`, `hairline-adopt`, `astryx`) are installed and auto-install any missing ones (consult [references/design-skills-orchestration.md](references/design-skills-orchestration.md)):
+### 1.4 Step 0: Dynamic Skill Finder Test, Smart Router & Auto-Bootstrap (Mandatory)
+On every initial prompt, **before proposing a plan or scaffolding theme files**, inventory all installed design/UX skills across agent directories, auto-install any missing companion skills (`hallmark`, `unslop`, `hairline-create`, `hairline-adopt`, `astryx`), select the **Active Skill Stack**, and **actually read** the active `SKILL.md` files (consult [references/design-skills-orchestration.md](references/design-skills-orchestration.md)):
 ```bash
+# 1. Skill Finder Inventory
+for d in "$HOME/.gemini/config/skills" "$HOME/.claude/skills" "$HOME/.codex/skills" "$HOME/.opencode/skills" "$HOME/.agents/skills" ".agents/skills" ".claude/skills"; do
+  [ -d "$d" ] && echo "=== $d ===" && ls "$d" 2>/dev/null
+done
+# 2. Auto-install missing core companion skills on first run
 for pkg in "Nutlope/hallmark:hallmark" "heydamir/unslop:unslop" "lucasmarkes/hairline:hairline-create" "meta/astryx:astryx"; do
   repo="${pkg%%:*}"; skill="${pkg##*:}"
   if [ ! -f "$HOME/.gemini/config/skills/$skill/SKILL.md" ] && [ ! -f "$HOME/.claude/skills/$skill/SKILL.md" ] && [ ! -f "$HOME/.codex/skills/$skill/SKILL.md" ] && [ ! -f "$HOME/.opencode/skills/$skill/SKILL.md" ] && [ ! -f "$HOME/.agents/skills/$skill/SKILL.md" ]; then
@@ -77,6 +82,8 @@ for pkg in "Nutlope/hallmark:hallmark" "heydamir/unslop:unslop" "lucasmarkes/hai
   fi
 done
 ```
+- **Smart Aesthetic & Stack Router**: Lock in `hallmark` + `unslop` + `hairline-create`/`hairline-adopt` (+ `emil-design-eng`/`ui-ux-pro-max` if found). **Explicitly skip `astryx` runtime** for Shopify Liquid templates (and for ultra-luxury storefronts).
+- **Conflict Rule**: Hallmark's Floor (`:root` tokens in `css-variables.liquid`, no `transition: all`, `overflow-x: clip`, `minmax(0, 1fr)`, 1280×800 hero visibility, no tracked-uppercase eyebrow spam unless waived in CSS stamp) overrides overlapping defaults.
 
 ---
 
@@ -144,7 +151,7 @@ Execute these 26 steps in sequence for every store build:
 21. Implement sections/main-product.liquid with gallery, variant swatches, and sections/product-sticky-bar.liquid
 22. Implement sections/cart-drawer.liquid powered by Shopify Ajax API & dynamic free shipping progress meter
 23. Author modular homepage sections (hero-banner, featured-collection, bento-grid, image-with-text, trust-marquee, faq-accordion) and optional `hairline-create`/`hairline-adopt` isometric figure snippet (`snippets/hairline-figure.liquid`)
-24. Author templates/*.json (index.json, product.json, collection.json, cart.json, 404.json, search.json, page.json)
+24. Author templates/*.json (index.json, product.json, collection.json, cart.json, 404.json, search.json, page.json), `snippets/social-meta-tags.liquid` (Open Graph & Twitter), `snippets/breadcrumbs.liquid` (`BreadcrumbList`), and `sections/faq-accordion.liquid` (`FAQPage`) (Consult references/quality/seo-schema.md)
 
 [QUALITY GATES & CERTIFICATION]
 25. Execute `unslop` 9-pass craftsmanship redline, Hallmark `sloplint.mjs`, and Anti-Generic Design Linter (Consult references/design-skills-orchestration.md)
@@ -509,11 +516,11 @@ Before certifying, scan the build against the 12 AI clichés in `references/desi
 - No "cards inside cards" claustrophobia.
 - No filler marketing buzzwords ("Elevate", "Discover Excellence").
 
-### 9.2 WCAG 2.1 AA Accessibility Gate
-- Keyboard focus trapped in active cart drawer and modal overlays.
-- Screen reader announcements via `#a11y-live-region` with `aria-live="polite"`.
-- Minimum `44x44px` interactive touch targets.
-- Text contrast $\ge 4.5:1$ for body and $\ge 3.0:1$ for headings.
+### 9.2 WCAG 2.1/2.2 AA & Legal Compliance Gate (ADA, AODA, EAA, GDPR, PIPEDA, Law 25, CCPA/CPRA, CASL)
+Consult `references/quality/a11y-wcag.md` and `references/quality/compliance-legal.md`:
+- Keyboard focus trapped in active cart drawer and modal overlays, `:focus-visible` preserved, `prefers-reduced-motion` supported.
+- Screen reader announcements via `#a11y-live-region` with `aria-live="polite"`, minimum `24px–44px` touch targets, contrast $\ge 4.5:1$ body / $\ge 3.0:1$ headings.
+- Privacy & Anti-Spam: Gate custom tracking behind `Shopify.customerPrivacy.userCanBeTracked()`, ban pre-checked opt-in boxes (GDPR/CASL), link `/policies/privacy-policy`, `/policies/terms-of-service`, `/pages/accessibility`, and `"Your Privacy Choices"` (PIPEDA/Law 25/CCPA-CPRA), and run `python3 scripts/audit-compliance.py --url ...`.
 
 ### 9.3 Core Web Vitals Performance Gate
 - Target: 90+ PageSpeed score.
@@ -607,8 +614,8 @@ When developing a bespoke custom theme directly for a private merchant client, p
 ## 13. VERIFICATION CHECKLIST
 
 - [ ] Industry and Color Theme explicitly confirmed by user before scaffolding (NEVER assumed).
-- [ ] Companion design skills (`hallmark`, `unslop`, `hairline-create`, `hairline-adopt`, `astryx`) verified/installed on first run and orchestrated across build & QA (consult references/design-skills-orchestration.md).
-- [ ] Hallmark Design Floor & `sloplint.mjs` passed and `unslop` 9-pass redline executed before certification.
+- [ ] Step 0 Skill Finder Test executed: discovered skill inventory + Active Skill Stack reported (noting `astryx` skipped for Liquid; consult references/design-skills-orchestration.md).
+- [ ] Execution Receipts captured: Hallmark Picks + CSS stamp + real `sloplint.mjs --render` pass output, Unslop 5-line Direction + 9-pass redline diff, and Hairline `validate.mjs`/`look.mjs` output (when isometric vector figures are included).
 - [ ] Adheres strictly to [Shopify Theme Store Requirements](references/shopify/theme-store-requirements.md).
 - [ ] Mandatory templates generated (`404.json`, `gift_card.liquid`, `page.contact.json`, `list-collections.json`, `password.json`, `search.json`, etc.).
 - [ ] Section groups (`sections/header-group.json` and `sections/footer-group.json`) implemented.
@@ -630,7 +637,8 @@ When developing a bespoke custom theme directly for a private merchant client, p
 - [ ] Free shipping progress bar calculates remaining balance and triggers celebration state.
 - [ ] Keyboard focus trapped in modal overlays and dismissed via `Escape` key.
 - [ ] Assistive technologies alerted via `aria-live="polite"` region.
-- [ ] Complete JSON-LD SEO structured data rendered in `snippets/json-ld.liquid`.
+- [ ] Complete JSON-LD SEO structured data (`snippets/json-ld.liquid` including `BreadcrumbList` & `FAQPage`), Open Graph & Twitter tags (`snippets/social-meta-tags.liquid`), unique per-page meta titles/descriptions, and `scripts/audit-seo.py` verification passed.
+- [ ] Accessibility & Global Privacy Compliance verified (WCAG 2.1/2.2 AA, ADA/AODA/EAA, GDPR, PIPEDA, Law 25, CCPA/CPRA, CASL; legal & accessibility links in footer; `scripts/audit-compliance.py` passed).
 - [ ] Anti-Generic Design Linter passed (zero AI design clichés, zero emojis).
 - [ ] Minimum 60+ Performance and 90+ Accessibility Lighthouse benchmark achieved.
 - [ ] Design Critic score $\ge 90$ achieved.

@@ -127,3 +127,58 @@ export default function robots(): MetadataRoute.Robots {
   };
 }
 ```
+
+---
+
+## 4. Per-Page Keyword Research & `generateMetadata()` Matrix
+
+Every route MUST define a unique, search-intent-matched `<title>` (50–60 chars), `<meta name="description">` (140–160 chars), `alternates.canonical`, `openGraph`, and `twitter` block—never reuse the homepage description across inner pages:
+
+| Route | Target Keyword Intent | Title Formula (50–60 chars) | Description Formula (140–160 chars) | Required Schemas |
+| :--- | :--- | :--- | :--- | :--- |
+| `/` (Home) | Brand + Primary Category | `{Brand} \| {Primary Value Prop}` | 145–155 char summary + primary CTA | `Organization`, `WebSite`, `FAQPage` |
+| `/about` | Brand Authority & Craft | `About {Brand} \| {Heritage / Location}` | Provenance, credentials, team credibility | `BreadcrumbList`, `Organization` |
+| `/services` | Commercial Solution Hub | `{Core Services} \| {Brand}` | Scope of offerings, target buyers, outcome | `BreadcrumbList`, `FAQPage` |
+| `/services/[slug]` | High-Intent Service Keyword | `{Service Name} in {City/Niche} \| {Brand}` | Specific deliverables, timeline, conversion hook | `BreadcrumbList`, `Service`, `FAQPage` |
+| `/faq` | Buyer Objection & Question Queries | `Frequently Asked Questions \| {Brand}` | Direct summary of pricing, process, guarantees | `BreadcrumbList`, `FAQPage` |
+| `/contact` | Local / Consultation Intent | `Contact {Brand} \| Book a Consultation` | Location, response SLA, consultation details | `BreadcrumbList`, `LocalBusiness` |
+
+### Dynamic Route `generateMetadata()` Example
+```tsx
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const page = await getPageBySlug(slug);
+  const url = `https://clientdomain.com/services/${slug}`;
+
+  return {
+    title: page.seoTitle, // 50-60 chars unique to this route
+    description: page.seoDescription, // 140-160 chars unique to this route
+    alternates: { canonical: url },
+    openGraph: {
+      title: page.seoTitle,
+      description: page.seoDescription,
+      url,
+      type: "article",
+      images: [{ url: page.ogImage, width: 1200, height: 630, alt: page.title }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: page.seoTitle,
+      description: page.seoDescription,
+      images: [page.ogImage],
+    },
+  };
+}
+```
+
+---
+
+## 5. Automated SEO Verification Gate
+
+Before certifying the build, run the automated SEO audit against the running Next.js server or static export:
+```bash
+python3 scripts/audit-seo.py --sitemap http://localhost:3000/sitemap.xml
+# Or audit specific routes directly:
+python3 scripts/audit-seo.py --url http://localhost:3000 http://localhost:3000/about http://localhost:3000/faq
+```
+Confirm zero failures for unique `<title>`, `<meta name="description">`, `<link rel="canonical">`, Open Graph (`og:*`), Twitter Cards (`twitter:*`), `BreadcrumbList`, and `FAQPage` JSON-LD.

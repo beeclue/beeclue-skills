@@ -58,7 +58,7 @@ def validate_woocommerce_theme():
             "wordpress/wp-architecture.md", "wordpress/theme-engineering.md", "wordpress/woocommerce-api.md",
             "wordpress/theme-screenshot.md",
             "quality/visual-qa.md", "quality/a11y-wcag.md", "quality/performance-cwv.md",
-            "quality/seo-schema.md", "quality/design-critic.md",
+            "quality/seo-schema.md", "quality/design-critic.md", "quality/compliance-legal.md",
             "content/brand-copy.md", "content/content-strategy.md",
             "examples/lumiere-reasoning.md",
             "design-skills-orchestration.md"
@@ -156,7 +156,7 @@ def validate_next_theme():
         "seo/metadata-architecture.md", "seo/jsonld-schemas.md", "seo/internal-linking.md",
         "seo/faq-strategy.md",
         "quality/visual-qa.md", "quality/a11y-wcag.md", "quality/performance-cwv.md",
-        "quality/design-critic.md",
+        "quality/design-critic.md", "quality/compliance-legal.md",
         "content/brand-copy.md", "content/business-narrative.md",
         "examples/apple-grade-case-study.md",
         "design-skills-orchestration.md"
@@ -266,7 +266,7 @@ def validate_shopify_theme():
         "shopify/ui-components-library.md", "shopify/customization-system.md",
         "shopify/theme-store-requirements.md",
         "quality/visual-qa.md", "quality/a11y-wcag.md", "quality/performance-cwv.md",
-        "quality/seo-schema.md", "quality/design-critic.md",
+        "quality/seo-schema.md", "quality/design-critic.md", "quality/compliance-legal.md",
         "content/brand-copy.md", "content/content-strategy.md",
         "examples/lumiere-shopify-reasoning.md",
         "design-skills-orchestration.md"
@@ -341,6 +341,7 @@ def validate_funnel_audit():
     print("[TEST 2/4] Validating modular references hierarchy...")
     expected_files = [
         "frameworks/conversion-heuristics.md",
+        "frameworks/compliance-legal.md",
         "playbooks/business-archetypes.md",
         "templates/audit-report-template.md",
         "scripts/codebase-recon.md"
@@ -469,6 +470,9 @@ def validate_elementor_commerce():
         "design/archetypes-library.md",
         "design/anti-generic-linter.md",
         "commerce/cart-checkout.md",
+        "quality/seo-schema.md",
+        "quality/a11y-wcag.md",
+        "quality/compliance-legal.md",
         "quality/design-critic.md",
         "design-skills-orchestration.md"
     ]
@@ -516,6 +520,99 @@ def validate_elementor_commerce():
     print(f"  ✓ Verified {checked} internal reference links in SKILL.md.")
 
 
+def validate_seo_suite():
+    print("\n-------------------------------------------------------------")
+    print("Validating SEO Blueprints & Automated SEO Auditor")
+    print("-------------------------------------------------------------")
+    import subprocess
+    seo_specs = [
+        ("beeclue-next-theme", ["references/seo/metadata-architecture.md", "references/seo/jsonld-schemas.md", "references/seo/faq-strategy.md"]),
+        ("beeclue-woocommerce-theme", ["references/quality/seo-schema.md"]),
+        ("beeclue-elementor-commerce", ["references/quality/seo-schema.md"]),
+        ("beeclue-shopify-theme", ["references/quality/seo-schema.md"]),
+    ]
+    for skill_name, files in seo_specs:
+        combined = ""
+        for rel in files:
+            p = os.path.join(SKILLS_ROOT, skill_name, rel)
+            assert os.path.isfile(p), f"Missing SEO blueprint: {skill_name}/{rel}"
+            with open(p, "r", encoding="utf-8") as f:
+                combined += "\n" + f.read()
+        lower = combined.lower()
+        for token in ("og:title", "twitter:card", "breadcrumblist", "faqpage", "canonical", "description"):
+            has_token = (
+                token in lower
+                or (token == "og:title" and "opengraph" in lower)
+                or (token == "twitter:card" and "twitter:" in lower)
+            )
+            assert has_token, (
+                f"SEO blueprint for {skill_name} missing required coverage for '{token}'"
+            )
+        print(f"  ✓ {skill_name}: meta title/description, canonical, OG, Twitter, BreadcrumbList, FAQPage verified.")
+
+    audit_script = os.path.join(REPO_ROOT, "scripts", "audit-seo.py")
+    assert os.path.isfile(audit_script), "Missing scripts/audit-seo.py"
+    res = subprocess.run([sys.executable, audit_script, "--self-test"], capture_output=True, text=True)
+    assert res.returncode == 0, f"audit-seo.py --self-test failed:\n{res.stdout}\n{res.stderr}"
+    print("  ✓ scripts/audit-seo.py --self-test passed.")
+
+
+def validate_compliance_suite():
+    print("\n-------------------------------------------------------------")
+    print("Validating Accessibility & Legal Compliance (WCAG, GDPR, PIPEDA, etc.)")
+    print("-------------------------------------------------------------")
+    import subprocess
+    comp_specs = [
+        ("beeclue-next-theme", "references/quality/compliance-legal.md"),
+        ("beeclue-woocommerce-theme", "references/quality/compliance-legal.md"),
+        ("beeclue-elementor-commerce", "references/quality/compliance-legal.md"),
+        ("beeclue-shopify-theme", "references/quality/compliance-legal.md"),
+        ("beeclue-funnel-audit", "references/frameworks/compliance-legal.md"),
+    ]
+    for skill_name, rel in comp_specs:
+        p = os.path.join(SKILLS_ROOT, skill_name, rel)
+        assert os.path.isfile(p), f"Missing compliance blueprint: {skill_name}/{rel}"
+        with open(p, "r", encoding="utf-8") as f:
+            lower = f.read().lower()
+        for law in ("wcag", "ada", "aoda", "gdpr", "pipeda", "law 25", "ccpa", "casl"):
+            assert law in lower, f"Compliance blueprint {skill_name}/{rel} missing coverage for '{law}'"
+        print(f"  ✓ {skill_name}: WCAG, ADA, AODA, GDPR, PIPEDA, Law 25, CCPA/CPRA, CASL verified.")
+
+    comp_script = os.path.join(REPO_ROOT, "scripts", "audit-compliance.py")
+    assert os.path.isfile(comp_script), "Missing scripts/audit-compliance.py"
+    res = subprocess.run([sys.executable, comp_script, "--self-test"], capture_output=True, text=True)
+    assert res.returncode == 0, f"audit-compliance.py --self-test failed:\n{res.stdout}\n{res.stderr}"
+    print("  ✓ scripts/audit-compliance.py --self-test passed.")
+
+
+def validate_skill_finder_orchestration():
+    print("\n-------------------------------------------------------------")
+    print("Validating Step 0 Skill Finder, Smart Router & Execution Receipts")
+    print("-------------------------------------------------------------")
+    design_skills = [
+        "beeclue-next-theme",
+        "beeclue-woocommerce-theme",
+        "beeclue-elementor-commerce",
+        "beeclue-shopify-theme",
+    ]
+    for skill_name in design_skills:
+        skill_md = os.path.join(SKILLS_ROOT, skill_name, "SKILL.md")
+        orch_md = os.path.join(SKILLS_ROOT, skill_name, "references", "design-skills-orchestration.md")
+        with open(skill_md, "r", encoding="utf-8") as f:
+            sm = f.read()
+        with open(orch_md, "r", encoding="utf-8") as f:
+            om = f.read()
+        for required in ("Dynamic Skill Finder Test", "Active Skill Stack", "Execution Receipts", "sloplint.mjs"):
+            assert required in sm, f"{skill_name}/SKILL.md missing '{required}'"
+            assert required in om or required.replace("Dynamic ", "") in om, (
+                f"{skill_name}/references/design-skills-orchestration.md missing '{required}'"
+            )
+        assert "Skip `astryx`" in om or "skip `astryx`" in om.lower(), (
+            f"{skill_name}/references/design-skills-orchestration.md missing Astryx ultra-luxury/stack guard"
+        )
+        print(f"  ✓ {skill_name}: Step 0 Skill Finder, Smart Router, Astryx guard & Execution Receipts verified.")
+
+
 def main():
     print("═══════════════════════════════════════════════════════════════")
     print("Beeclue Skills — Automated Verification Suite")
@@ -527,6 +624,9 @@ def main():
         validate_funnel_audit()
         validate_seo_rank_gap()
         validate_elementor_commerce()
+        validate_seo_suite()
+        validate_compliance_suite()
+        validate_skill_finder_orchestration()
         print("\n═══════════════════════════════════════════════════════════════")
         print("ALL TESTS PASSED: All Beeclue Skills are Certified!")
         print("═══════════════════════════════════════════════════════════════")

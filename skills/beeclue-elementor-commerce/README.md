@@ -70,7 +70,10 @@ beeclue-elementor-commerce/
     │   └── anti-generic-linter.md
     ├── commerce/                     # AJAX cart drawer & sticky PDP engineering
     │   └── cart-checkout.md
-    └── quality/                      # 100-point Design Critic rubric
+    └── quality/                      # Technical SEO, WCAG, Legal Compliance & Design Critic rubric
+        ├── seo-schema.md
+        ├── a11y-wcag.md
+        ├── compliance-legal.md
         └── design-critic.md
 ```
 

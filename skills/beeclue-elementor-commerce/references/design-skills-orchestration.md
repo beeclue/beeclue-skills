@@ -1,23 +1,27 @@
-# Companion Design Skills Bootstrap & Multi-Skill Orchestration (Free Elementor)
+# Companion Design Skills Finder, Smart Router & Execution Receipts (Free Elementor)
 
-This blueprint makes **`beeclue-elementor-commerce`** self-bootstrapping wherever it is installed (Antigravity, Claude Code, Codex, OpenCode, Cursor). On first use, it ensures all companion design skills are installed and orchestrates them to craft bespoke WooCommerce + Free Elementor storefronts without page-builder bloat.
+This blueprint ensures **`beeclue-elementor-commerce`** never passively skips companion design skills. On **Step 0** of every initial prompt, it discovers all installed design skills, auto-installs missing ones, routes the right stack for Free Elementor + WooCommerce, and requires **verifiable execution receipts**.
 
 ---
 
-## 1. First-Run Companion Skill Bootstrap (Mandatory Pre-Flight)
+## 1. Step 0: Dynamic Skill Finder Test & Auto-Bootstrap (Mandatory First Action)
 
-Before scaffolding theme files, widgets, or Elementor JSON templates, verify whether the 5 companion design skills exist in the active agent's global or project skill directories (`~/.gemini/config/skills/`, `~/.claude/skills/`, `~/.codex/skills/`, `~/.opencode/skills/`, `~/.agents/skills/`, `.agents/skills/`):
+Run this Skill Finder check immediately on the initial prompt before proposing a plan or scaffolding theme files:
 
-| Companion Skill | Repo / Source | Role in Elementor Pipeline |
-| :--- | :--- | :--- |
-| **`hallmark`** | `Nutlope/hallmark` | Non-waivable CSS/layout floor, Global Kit alignment, and automated `sloplint.mjs` verification |
-| **`unslop`** | `heydamir/unslop` | 9-pass craftsmanship redline eliminating "page-builder slop" across Elementor containers |
-| **`hairline-create`**, **`hairline-adopt`** | `lucasmarkes/hairline` | Pointer-reactive isometric line illustrations embedded via custom Elementor widget or HTML |
-| **`astryx`** | `meta/astryx` | Design-system token rigor, accessible state naming, zero inline `#hex`/`px` spaghetti |
-
-### Auto-Install Command (Run Once on First Use if Missing)
 ```bash
-# Detect missing companion skills across standard agent paths
+# 1. Inventory all installed design & UX skills across every agent directory
+for d in \
+  "$HOME/.gemini/config/skills" \
+  "$HOME/.claude/skills" \
+  "$HOME/.codex/skills" \
+  "$HOME/.opencode/skills" \
+  "$HOME/.agents/skills" \
+  ".agents/skills" \
+  ".claude/skills"; do
+  [ -d "$d" ] && echo "=== $d ===" && ls "$d" 2>/dev/null
+done
+
+# 2. Auto-install missing core companion skills on first run
 check_skill() {
   local name="$1"
   for dir in \
@@ -33,70 +37,49 @@ check_skill() {
   return 1
 }
 
-install_if_missing() {
-  local skill_name="$1"
-  local package_repo="$2"
-  if ! check_skill "$skill_name"; then
-    echo "Installing companion skill: $package_repo..."
-    npx --yes skills add "$package_repo" --skill '*' -g -y || \
-      echo "⚠️  Offline or npx unavailable; skipping auto-install for $package_repo and continuing with built-in system."
+for pkg in "Nutlope/hallmark:hallmark" "heydamir/unslop:unslop" "lucasmarkes/hairline:hairline-create" "meta/astryx:astryx"; do
+  repo="${pkg%%:*}"; skill="${pkg##*:}"
+  if ! check_skill "$skill"; then
+    echo "Installing missing companion skill: $repo..."
+    npx --yes skills add "$repo" --skill '*' -g -y || \
+      echo "⚠️  Offline or npx unavailable; continuing with built-in system for $repo."
   fi
-}
-
-install_if_missing "hallmark" "Nutlope/hallmark"
-install_if_missing "unslop" "heydamir/unslop"
-install_if_missing "hairline-create" "lucasmarkes/hairline"
-install_if_missing "astryx" "meta/astryx"
+done
 ```
 
 ---
 
-## 2. Multi-Skill Orchestration Pipeline for Elementor Commerce
+## 2. Smart Aesthetic & Stack Skill Router (Free Elementor + WooCommerce)
 
-```
-                  ┌──────────────────────────────────────────────────┐
-                  │     beeclue-elementor-commerce (Orchestrator)    │
-                  └────────────────────────┬─────────────────────────┘
-                                           │
-       ┌───────────────────┬───────────────┼───────────────┬───────────────────┐
-       ▼                   ▼               ▼               ▼                   ▼
-    hallmark            astryx      hairline-create /   unslop          sloplint.mjs &
-  (Design Floor &    (Token & A11y   hairline-adopt   (9-Pass Redline   Design Critic
-   Kit Sync)          Invariants)   (Custom Widget)    Polish Audit)    (>= 90 Score)
-```
+| Project Profile | Active Companion Skills | Explicitly Skipped & Why |
+| :--- | :--- | :--- |
+| **Ultra-Luxury / Editorial / Artisanal Free Elementor Storefront** | **`hallmark`** (Material theme + CSS/Kit Floor + `sloplint --render`) + **`unslop`** (Eliminates page-builder slop via 9-pass redline) + **`hairline-create` / `hairline-adopt`** (Custom `Beeclue_Hairline_Figure_Widget` or section template) + **`emil-design-eng`** / **`ui-ux-pro-max`** (if installed) | **Skip `astryx` runtime**: Astryx is React 19 + StyleX only and incompatible with WordPress PHP / Elementor widgets (apply only token/ARIA discipline). |
 
-### Phase 1: Kit Token Discipline & Design Floor (`hallmark` + `astryx`)
-1. **Enforce `hallmark/SKILL.md` ("The Floor")** across `style.css`, Elementor Active Kit (`_elementor_page_settings`), and seeded JSON templates:
-   - Never hardcode arbitrary hex colors or pixel font sizes in Elementor widget JSON when a Global Kit token or `:root` CSS variable applies.
-   - Never use `transition: all`; never animate `width`, `height`, `top`, or `left`.
-   - Set `overflow-x: clip` on `html` and `body` (never `100vw`).
-   - Keep container nesting depth $\le 2$ (`Parent Container > Column Container > Widget`) and use `minmax(0, 1fr)` on CSS grids.
-   - Hero headline, one concise sentence, and primary CTA visible at `1280×800` without scrolling.
-2. **Apply `astryx` System Invariants** to Custom Elementor Widgets (`\Elementor\Widget_Base`):
-   - Bind widget `selectors` to CSS custom properties (`var(--color-action-primary)`, `var(--primitive-font-heading)`).
-   - Enforce accessible ARIA attributes (`role="progressbar"`, `aria-live="polite"`, `:focus-visible` states).
+---
 
-### Phase 2: Bespoke Isometric Figures in Elementor (`hairline-create` / `hairline-adopt`)
-1. Replace generic Elementor Icon Boxes and stock vector blobs with tactile interactive figures:
-   - Invoke **`hairline-create`** (new figure) or **`hairline-adopt`** (client `.svg` mark).
-   - Expose in Free Elementor either via a custom `Beeclue_Hairline_Figure_Widget` (`\Elementor\Widget_Base`) or embedded inside an Elementor section template (`assets/elementor-templates/`).
+## 3. Mandatory Read + Conflict Resolution Rules
 
-### Phase 3: 9-Pass Craftsmanship Redline (`unslop`)
-Before finalizing seeded Elementor pages and capturing `screenshot.png`, read `unslop/SKILL.md` and audit all sections across the 9 ordered passes:
-1. **Spacing** (responsive `clamp()` / `rem` padding instead of huge fixed `120px` gaps)
-2. **Color** (quiet tinted canvas + 1 deliberate accent)
-3. **Icons** (zero emoji labels, zero default icon-box spam)
-4. **Copy** (concise, domain-grounded headlines before typography sizing)
-5. **Typography** (synced Global Kit hierarchy)
-6. **Layout** (asymmetric splits, clean grids, zero nested card-in-card clutter)
-7. **Details** (consistent border radii, crisp hairlines, keyboard focus states)
-8. **Visuals** (one focal visual or Hairline figure per viewport chapter)
-9. **Motion** (smooth, reduced-motion-safe transitions)
+1. **Actually Read the Active Skills**: Before authoring `style.css`, Kit sync, or Elementor JSON sections, read the installed `SKILL.md` files for **`hallmark`**, **`unslop`**, and (when generating isometric figures) **`hairline-create`**.
+2. **Resolve Rule Conflicts Explicitly**:
+   - **Hallmark's Floor wins** across both `style.css` and Elementor JSON: use Global Kit / `:root` tokens (no arbitrary `#hex`/`px` inline spaghetti), no `transition: all`, `overflow-x: clip`, container nesting $\le 2$, `minmax(0, 1fr)`, `:focus-visible`, `prefers-reduced-motion`, 1280×800 hero visibility.
+   - **Eyebrows & Tracked Labels**: Follow Hallmark's rule (*no tracked-uppercase eyebrow spam above headings*) by default for ultra-luxury restraint; if an editorial index label is intentionally used, document it as an explicit waiver in Hallmark's CSS stamp.
 
-### Phase 4: Automated Slop Verification (`sloplint.mjs` + Design Critic)
-1. When Node and the WordPress URL are reachable, run Hallmark's `sloplint.mjs` on the rendered homepage before capturing `screenshot.png`:
-   ```bash
-   SITE_URL=$(wp option get home --path=/path/to/site)
-   node <hallmark-skill-dir>/scripts/sloplint.mjs "$SITE_URL" --render
-   ```
-2. Resolve any `FAIL` or `REFLEX` issues, then certify with the **Independent Design Critic** ($\ge 90/100$).
+---
+
+## 4. Mandatory Execution Receipts (Proof Before Certification)
+
+You MUST produce these concrete receipts before taking `screenshot.png` and certifying:
+
+1. **Receipt 1 — Skill Finder Summary**: Discovered skills list + Active Skill Stack (noting `astryx` skipped for PHP/Elementor).
+2. **Receipt 2 — Hallmark Picks, CSS Stamp & `sloplint.mjs` Output**:
+   - Include Hallmark's **Picks block** and top CSS stamp comment (`/* Hallmark: ... */`) in `style.css`.
+   - Run Hallmark's automated linter against the rendered Elementor storefront and verify zero `FAIL`s:
+     ```bash
+     SITE_URL=$(wp option get home --path=/path/to/site)
+     HALLMARK_DIR=$(dirname "$(ls -1 "$HOME/.gemini/config/skills/hallmark/SKILL.md" "$HOME/.claude/skills/hallmark/SKILL.md" "$HOME/.codex/skills/hallmark/SKILL.md" "$HOME/.opencode/skills/hallmark/SKILL.md" "$HOME/.agents/skills/hallmark/SKILL.md" 2>/dev/null | head -n 1)")
+     node "$HALLMARK_DIR/scripts/sloplint.mjs" "$SITE_URL" --render
+     ```
+3. **Receipt 3 — Unslop 9-Pass Redline Receipt**:
+   - After seeding Elementor pages, write Unslop's 5-line **Direction**, list any page-builder slop signs (default icon boxes, giant fixed margins, uneven card heights), and apply the **9 ordered passes** (`Spacing → Color → Icons → Copy → Typography → Layout → Details → Visuals → Motion`).
+4. **Receipt 4 — Hairline Validation Receipt** *(when custom Elementor isometric figures are embedded)*:
+   - Verify with `validate.mjs` / `look.mjs` before embedding via `Beeclue_Hairline_Figure_Widget`.
