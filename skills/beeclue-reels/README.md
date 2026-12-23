@@ -1,6 +1,8 @@
-# Beeclue Reels v1.4
+# Beeclue Reels v1.5
 
 Build a customer-specific blueprint, pitch or produce a vertical story, inspect a cut or plan an experiment. Read [the workflow](SKILL.md). Only the requested stages run. Customer content stays in the active project.
+
+Choose tools per Reel using the [renderer guide](references/renderers.md) and [local selector](templates/motion/choose.mjs). Native applications use their own render pipelines.
 
 ## Try it
 

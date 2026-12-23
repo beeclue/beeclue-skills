@@ -10,3 +10,7 @@ for(const change of [p=>p.lines[1].start=1,p=>p.mode='production',p=>p.palette[1
   const p=structuredClone(d);change(p);assert(audit(p).errors.length);
 }
 console.log('PASS routing, voice handoffs, missing audio, contrast, roles, pacing, paths and scene alignment');
+
+assert.throws(()=>route({format:'cut'}),/native workflows/);
+assert.throws(()=>route({engine:'unsupported'}),/Unknown renderer/);
+assert.equal(route({format:'comparison',engine:'hyperframes'}),'hyperframes');

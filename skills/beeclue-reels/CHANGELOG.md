@@ -1,5 +1,8 @@
 # Changes
 
+## 1.5.0
+Per-Reel hook planning, local renderer discovery, conditional licence checks, native workflow handoffs and audio-locked visual comparisons.
+
 ## 1.4.0
 Narrator-led editorial workflow, React and Three.js starter, alternative treatments, local Studio, renderer routing, timing and contrast checks and two-pass mastering.
 

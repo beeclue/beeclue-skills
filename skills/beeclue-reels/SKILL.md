@@ -3,13 +3,13 @@ name: beeclue-reels
 description: "Create or review Instagram Reels, YouTube Shorts and TikTok videos. Use for customer brand discovery, multi-narrator stories, Remotion, HyperFrames, hook variants, concept boards, character comedy, timed scripts, local rendering, captions, release QC, content calendars and performance reviews. Excludes account administration and automatic posting."
 ---
 
-# Short-form production · 1.4
+# Short-form production · 1.5
 
 Identify the active customer root. Read its instructions and blueprint/profile.md when available. Keep the customer's layout, language, delivery specs, installed tools and approved aesthetics. Never infer a brand from the skill name or import another project's assets, metrics or preferences. Store all work in the customer's project, never here. No secrets in records. Confirm unresolved consequential choices only. Separate experiments from standing preferences.
 
 **Before every new Reel with generated speech**, follow [voice selection](references/voice.md) and run scripts/voice_gate.py. Flag missing keys by name. Ask for an ElevenLabs voice per Reel and per role, even with a saved cast. Wait for the answer. Local speech requires a manual override for this Reel only. No automatic fallback. These rules supersede inherited voice defaults.
 
-For new videos use the [motion workflow](references/motion.md) for narrator-led direction, shot planning, renderer choice, A/B previews, silent viewing, audio handoffs, readability and mastering. Use the current customer profile to determine character and narration rules. Prefer Remotion for new editorial work and retain existing HTML/GSAP stages in HyperFrames.
+For new videos use the [motion workflow](references/motion.md) for narrator-led direction, shot planning, renderer choice, A/B previews, silent viewing, audio handoffs, readability and mastering. Use the current customer profile to determine character and narration rules. For every Reel follow [hook and renderer selection](references/renderers.md). Start with the muted opening and viewer action. Run templates/motion/choose.mjs with the visual format and any explicit engine before setup. Preserve a locked soundtrack on visual comparisons. Record measured outcomes after release when available.
 
 Use the [studio workflow](references/studio.md) for voice discovery, cost estimates, auditions and local Piper. Before animation, score three hooks and compare past camera, beat, joke and cast choices. During review check lip cues and occlusion. Before delivery run platform and duplicate checks. Learn from sourced observations only.
 

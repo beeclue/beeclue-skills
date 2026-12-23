@@ -39,3 +39,7 @@ python3 scripts/voice_gate.py --mode local --approve-local-once --voice narrator
 For a combined dependency and casting check run sh scripts/check_env.sh --render --voice followed by the same voice arguments.
 
 See [studio commands](../references/studio.md) for casting, production checks and delivery. Run python3 -B eval/studio.py and node eval/visibility.mjs with Three.js installed for offline regressions.
+
+## Per-Reel choice
+
+Run node templates/motion/choose.mjs --list from the skill root, then pass a selection JSON instead of --list. See [renderer selection](../references/renderers.md). The legacy check_env.sh --render flag checks HyperFrames only.

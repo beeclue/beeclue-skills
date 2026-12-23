@@ -1,6 +1,6 @@
 # Narrator-led production and renderer selection
 
-Read the approved profile first. Ask about editorial voice, narration language, number of voices, preferences for silent action versus dialogue, visual style and available tools. Preserve character-led projects when requested. Choose the customer’s renderer when specified. Use Remotion for narrated editorial work, React, kinetic type, documentary edits, website demonstrations and integrated Three.js. Existing HTML and GSAP stages use HyperFrames. Never convert a finished project just to change renderers.
+Read the approved profile first. Follow [renderer selection](renderers.md) before choosing a production stack. Respect explicit renderer and narrator choices. Preserve an existing working project unless a separate variant is requested. The runtime below applies to the two supported motion starter backends.
 
 ## Story and edit
 

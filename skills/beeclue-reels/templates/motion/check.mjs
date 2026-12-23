@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import {choose} from './choose.mjs';
 import path from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
@@ -6,7 +7,10 @@ const here=path.dirname(fileURLToPath(import.meta.url));
 export function route(data) {
   if (data.engine && !['auto','hyperframes','remotion'].includes(data.engine)) throw Error('Unknown renderer');
   if (data.engine && data.engine!=='auto') return data.engine;
-  return ['html','gsap','hyperframes'].includes(data.format)?'hyperframes':'remotion';
+  if(['html','gsap','hyperframes'].includes(data.format))return 'hyperframes';
+  const result=choose(data);
+  if(!['hyperframes','remotion'].includes(result.engine))throw Error('Use the renderer guide for native workflows. Selection: '+JSON.stringify(result));
+  return result.engine;
 }
 function luminance(hex){
   if(!/^#[0-9a-f]{6}$/i.test(hex)) throw Error('Use #RRGGBB');

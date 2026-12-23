@@ -1,6 +1,6 @@
 {
   "title":"Find the button",
-  "format":"editorial","mode":"proof","minimumNarrators":2,"fps":60,"duration":6,
+  "format":"editorial","engine":"remotion","mode":"proof","minimumNarrators":2,"fps":60,"duration":6,
   "roles":["question","answer"],"palette":["#f6efe0","#162b29","#b63920"],
   "scenes":[
     {"start":0,"end":2,"kind":"type","headline":"Where is","accent":"Book now?","label":"THE FIVE-SECOND TEST","shot":"type reveal","cue":"tick"},
