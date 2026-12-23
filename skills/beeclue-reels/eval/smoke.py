@@ -29,7 +29,9 @@ def test():
             if target.startswith('https://'):
                 continue  # offline test checks local resources
             assert (file.parent/target).is_file(),target
-    assert len(list((root/'eval/scenarios').glob('*.md')))==6
+    required = {'comedy', 'creative-diversity', 'onboard', 'pitch', 'product', 'review', 'service'}
+    present = {p.stem for p in (root/'eval/scenarios').glob('*.md') if p.read_text().strip()}
+    assert required <= present, required - present
     run('sh',scripts/'check_env.sh')
     for shell in scripts.glob('*.sh'):
         run('sh','-n',shell)

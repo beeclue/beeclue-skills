@@ -1,5 +1,8 @@
 # Changes
 
+## 1.5.1
+Separate brand style from story continuity. Check for repeated concepts across new topics and batches. Replace niche onboarding examples with general prompts.
+
 ## 1.5.0
 Per-Reel hook planning, local renderer discovery, conditional licence checks, native workflow handoffs and audio-locked visual comparisons.
 

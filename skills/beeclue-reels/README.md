@@ -1,4 +1,4 @@
-# Beeclue Reels v1.5
+# Beeclue Reels v1.5.1
 
 Build a customer-specific blueprint, pitch or produce a vertical story, inspect a cut or plan an experiment. Read [the workflow](SKILL.md). Only the requested stages run. Customer content stays in the active project.
 
@@ -6,7 +6,7 @@ Choose tools per Reel using the [renderer guide](references/renderers.md) and [l
 
 ## Try it
 
-- “Use $beeclue-reels to onboard my bakery from this brief. Ask only what is missing.”
+- “Use $beeclue-reels to onboard my business from this brief. Ask only what is missing.”
 - “Pitch three treatments of one booking problem. Stop at the boards.”
 - “Direct a 75-second character comedy using our approved style and recording.”
 - “Compare these exports at matched beats and identify the earliest confusing moment.”

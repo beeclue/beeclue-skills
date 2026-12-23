@@ -35,7 +35,7 @@ Adapt these starting points to real evidence. Combine a row with any three relev
 | Detailing|Which half has been cleaned?|split panel → matched light|filter tricks |
 | Moving|Will it fit the lift?|sofa silhouette → measured clearance|fixed time claims |
 | Restaurants|What makes that crunch?|close break → preparation|allergen assurances |
-| Bakery|What’s inside this swirl?|cut bun → layers|false scarcity |
+| Product demo|Which part does the work?|whole product → moving part|unsupported performance claims |
 | Cafe|Which pour made this pattern?|foam heart → replay|health claims |
 | Hotels|What can you see from this room?|curtain → actual view|implied all rooms |
 | Dentistry|What happens at check-in?|empty chair → staged tour|patient identities |
