@@ -1,0 +1,8 @@
+[
+ {"kind":"mist","box":[0.40,0.355,0.60,0.19],"opacity":0.52},
+ {"kind":"mist","box":[0.38,0.505,0.53,0.16],"opacity":0.36},
+ {"kind":"birds","box":[0.32,0.025,0.72,0.27],"count":8,"span":0.031},
+ {"kind":"glints","box":[0.694,0.69,0.084,0.078],"count":48,"opacity":0.95},
+ {"kind":"glints","box":[0.661,0.9,0.07,0.05],"count":20,"opacity":0.82},
+ {"kind":"embers","box":[0.03,0.41,0.37,0.58],"count":48,"opacity":0.85}
+]

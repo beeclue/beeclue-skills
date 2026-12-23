@@ -1,0 +1,4 @@
+interface:
+  display_name: "Beeclue Videos"
+  short_description: "Create animated YouTube music videos from MP3s"
+  default_prompt: "Use $beeclue-videos to create a full-length animated music video and thumbnail from my MP3."
