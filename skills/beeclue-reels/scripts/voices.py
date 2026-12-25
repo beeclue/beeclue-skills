@@ -65,6 +65,9 @@ def estimate(text, rate, price, remaining):
 
 
 def run(a):
+    if a.action=='list' and a.engine=='indicf5':
+        from indicf5_local import status
+        return status()
     if a.action=='list':
         if a.engine=='kokoro':
             from kokoro_local import catalog
@@ -102,6 +105,10 @@ def run(a):
                 raise ValueError('Require explicit local approval and model licence review')
             from kokoro_local import speak
             meta.update(language=speak(text,a.voice,src),alignment_required=True)
+        elif a.engine=='indicf5':
+            from indicf5_local import speak
+            speak(a,text,src)
+            meta.update(alignment_required=True)
         elif a.engine=='piper':
             model = Path(a.voice).resolve()
             if not a.approve_local_once or not a.license_reviewed:
@@ -141,7 +148,7 @@ def run(a):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('action',choices=['list','estimate','audition','take'])
-    p.add_argument('--engine',choices=['elevenlabs','piper','kokoro'],required=True)
+    p.add_argument('--engine',choices=['elevenlabs','piper','kokoro','indicf5'],required=True)
     for k in ('voice','model','reel','role'):
         p.add_argument('--'+k)
     for k in ('text','out'):
@@ -154,7 +161,13 @@ def main():
         p.add_argument('--'+k,action='store_true')
     p.add_argument('--spec',type=Path)
     p.add_argument('--review',type=Path)
+    p.add_argument('--reference-wav',type=Path)
+    p.add_argument('--reference-transcript',type=Path)
+    p.add_argument('--speaker-consent',action='store_true')
+    p.add_argument('--model-code-reviewed',action='store_true')
     a=p.parse_args()
+    if a.engine=='indicf5' and a.action=='estimate':
+        p.error('Local IndicF5 uses no provider credits')
     if a.engine=='kokoro' and a.action=='estimate':
         p.error('Kokoro is local. No provider credits.')
     if a.engine=='piper' and a.action in ('list','estimate'):

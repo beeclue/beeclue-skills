@@ -1,5 +1,12 @@
 # Changes
 
+## 1.8.1
+Separate narration from English visuals and Roman subtitles. Non-Latin scripts require an explicit request.
+Add optional Hindi IndicF5 discovery and authorized reference-based takes.
+
+## 1.8.0
+One research and scriptwriting worker per brief, with evidence, a timed rewrite and independent editorial review. Original writing defaults superseded in 1.8.1.
+
 ## 1.7.0
 Add local Kokoro and per-title provider selection. Missing keys suggest Kokoro. Every voice requires a choice.
 

@@ -27,7 +27,7 @@ class Test(unittest.TestCase):
         ff('-f','lavfi','-i','sine=f=333:d=1.5','a.wav')
     def test_import(self):
         self.media()
-        self.b.update(music='a.wav',outro='proof.mp4',scenes=[dict(seconds=2,line='Try this.',audio='a.wav',fx=[[.1,'swish'],[.7,'ping']])])
+        self.b.update(music='a.wav',outro='proof.mp4',scenes=[dict(seconds=2,line='Kitna scroll karna padega?',subtitle='Kitna scroll?',audio='a.wav',fx=[[.1,'swish'],[.7,'ping']])])
         (self.root/'calls').write_text('{"id":"a","input":50,"cached_input":10,"output":20}')
         r=self.call('out','--usage',self.root/'calls')
         self.assertEqual(r['usage']['total'],70)
@@ -38,6 +38,9 @@ class Test(unittest.TestCase):
         self.assertEqual(r['seconds'],4)
         for f in ['captions.srt','sheet.jpg','preview.jpg','cover.jpg','timeline.json','qc.json','counter.mp4']:
             self.assertTrue((self.root/'out'/f).is_file())
+        captions=(self.root/'out'/'captions.srt').read_text()
+        self.assertIn('Kitna scroll?',captions)
+        self.assertNotIn('karna padega',captions)
         self.call('out',ok=False)
     def test_outro_cue(self):
         self.media()

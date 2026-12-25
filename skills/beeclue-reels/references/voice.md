@@ -2,6 +2,8 @@
 
 Before production, use the producer's Python and exported environment. Run `python3 scripts/voice_gate.py` with --role per speaker and --require ENV_NAME for additional required credentials. Discovery exits 1 while waiting for choices. Report missing names only. Never print or store secrets. For supplied audio or silence use --mode recording or silent and skip synthetic casting.
 
+For Hindi also check [IndicF5](indicf5.md) with the separate interpreter. Show setup status and the authorized-reference option before casting. Respect explicit provider selection. Never infer consent.
+
 1. With ELEVEN_LABS_API_KEY or ELEVENLABS_API_KEY present, ask on every new title “Which narration path do you want for this Reel? Kokoro runs locally without API credits. ElevenLabs sends approved lines to the cloud and uses credits.” Never infer a provider from a voice name or key. Respect offline requests.
 2. Without a key, flag it and default the path to installed Kokoro. Ask “Which local Kokoro voice should narrate this Reel?” Include actual choices in the question. If unavailable, identify missing dependencies and offer setup, another approved installed engine, a recording or silence. Never switch providers on failure.
 3. Run `python3 scripts/voices.py list --engine kokoro` or, with account access permission, `python3 scripts/voices.py list --engine elevenlabs`. Offer a varied shortlist with names, IDs and known accents for the language, plus the full list on request. Ask for each role using free text with options in the prompt so no voice is preselected. Resolve ambiguous names. Never inherit a cast from templates, caches or other titles. Honor explicit choices already made for this Reel only.

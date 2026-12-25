@@ -39,6 +39,8 @@ def validate(b,root):
         asset(root,Path(b['project'])/'index.html')
     total=0
     for s in b['scenes']:
+        if 'subtitle' in s:
+            check(isinstance(s['subtitle'],str) and s['subtitle'].strip() and s.get('line'),'Subtitle needs text and a spoken line')
         d=s['seconds']
         check(.25<=d<=180 and abs(d*b.get('fps',60)-round(d*b.get('fps',60)))<1e-6,'Use whole frames')
         check(s.get('motion','pop') in ('pop','drop','slide','zoom','hold','spin'),'Unknown motion')
@@ -247,12 +249,12 @@ class Build:
                 layer(p,start,d,1,'voice')
                 if s.get('line'):
                     words=[]
-                    if i in getattr(self,'generated',set()):
+                    if s.get('subtitle',s['line'])==s['line'] and i in getattr(self,'generated',set()):
                         words=aligned(json.loads(p.with_suffix('.json').read_text()),start,min(d,length))
                     if words: cues.extend(words)
                     else:
                         self.warnings.append(f'Scene {i+1}: check phrase timing')
-                        cues.append((round(start*1000),round((start+min(d,max(.8,length)))*1000),textwrap.fill(s['line'],26)))
+                        cues.append((round(start*1000),round((start+min(d,max(.8,length)))*1000),textwrap.fill(s.get('subtitle',s['line']),26)))
             for at,name in s.get('fx',[]):
                 if name in sounds:
                     freq,n=sounds[name]

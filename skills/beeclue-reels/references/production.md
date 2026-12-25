@@ -1,5 +1,7 @@
 # Production checks
 
+Check [language, voice compatibility and rendered glyphs](language.md) before locking narration and again at export.
+
 Complete [editorial review](editorial.md) before any speech or render. Run [voice selection](voice.md) before synthetic speech or cast reuse.
 
 1. Select one customer problem and one observable change. Show the problem immediately. Give every shot a purpose. Label simulations and verify claims.
