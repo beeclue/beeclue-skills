@@ -53,9 +53,14 @@ export function choose(b,detected=probe()){
  const formats=Array.isArray(b.openingFormats)?b.openingFormats:[opening];
  if(!formats.length||formats.some(f=>typeof f!=='string'))throw Error('Invalid opening formats');
  const ranked=[...new Set(formats.flatMap(f=>Object.keys(catalog).filter(k=>catalog[k].includes(f)&&allowed(k))))];
+ // Compare the opening, subsequent shots and payoff before using catalog order to break ties.
+ const needs=[opening,b.format,b.payoffFormat,...(b.sceneFormats||[])].filter(Boolean);
+ const scores=Object.fromEntries(ranked.map(k=>[k,needs.reduce((sum,f,i)=>
+   sum+(catalog[k].includes(f)?(i===0?6:i===1?3:2):0),0)]));
+ ranked.sort((a,b)=>scores[b]-scores[a]);
  const engine=explicit||ranked[0]||null;
  return {format:b.format,opening,hook:b.hook,goal:b.goal,engine,ready:!!engine&&allowed(engine),alternatives:ranked.filter(k=>k!==engine),detected,
- reason:explicit?'Explicit request':engine?'Available match for first visual':'No eligible match. Check dependencies or choose a new treatment.',
+ scores,reason:explicit?'Explicit request':engine?'Eligible match for opening and planned shots':'No eligible match. Check dependencies or choose a new treatment.',
  action:!engine||!allowed(engine)?'Hold for setup or eligibility': ['hyperframes','remotion'].includes(engine)?'Use check.mjs or project CLI':'Use native workflow, export frames or video, then finish and verify'};
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){

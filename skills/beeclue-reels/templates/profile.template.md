@@ -1,5 +1,8 @@
 # profile
 
+- Project ID / confirmed private root / last confirmed date — [OPEN]
+- Speech language / graphics / subtitles — Hindi / English / Roman Hinglish (defaults until confirmed or overridden)
+
 - Customer and root | Source/date | Decision | Status (confirmed/proposed/open) — [OPEN]
 - Audience / location / accessibility / language / pronunciation — [OPEN]
 - Offer / viewer problem / primary action / measure and window — [OPEN]

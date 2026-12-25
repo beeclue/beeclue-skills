@@ -1,5 +1,8 @@
 # Changes
 
+## 1.8.2
+Project-scoped intake, Hindi narration default, renderer selection before preview, and a ten-frame approval image before production.
+
 ## 1.8.1
 Separate narration from English visuals and Roman subtitles. Non-Latin scripts require an explicit request.
 Add optional Hindi IndicF5 discovery and authorized reference-based takes.

@@ -5,7 +5,7 @@ from qc import digest, probe
 import budget, editorial
 from budget import usage
 from voices import estimate
-import captions
+import captions, board
 
 HERE = Path(__file__).resolve().parent
 PYTHON = [sys.executable, '-B']
@@ -302,8 +302,9 @@ class Build:
         self.plan()
         if self.args.plan: return self.data
         if self.args.preview:
-            check(not self.b.get('picture'),'Use a contact sheet for imported footage')
+            if self.b.get('picture'): return board.capture(self)
         else:
+            board.check(self)
             self.narrate()
             audio=self.sound()
         b,o=self.b,self.out
@@ -317,9 +318,7 @@ class Build:
             log=self.run('check',[hf,'check'],self.project)
             self.warnings.extend(l.strip()[:96] for l in log.read_text().splitlines() if '⚠' in l)
             if self.args.preview:
-                times=[0,self.length*.5,max(0,self.length-.25)]
-                self.run('preview',[hf,'snapshot','--at',','.join(map(str,times)),'--out',o/'snaps'],self.project)
-                return dict(ok=True,preview='snaps',review=len(self.warnings))
+                return board.capture(self,hf)
             self.run('render',[hf,'render','--fps',self.fps,'--quality','high','--output',pic],self.project)
         cmd=FF+['-i',pic]
         fmt=f'fps={self.fps},scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2,setsar=1,setpts=PTS-STARTPTS'
@@ -374,6 +373,7 @@ def main():
     p.add_argument('--rate',type=float)
     for k in ('remaining','max-credits'): p.add_argument('--'+k,type=int)
     budget.arguments(p)
+    p.add_argument('--approved-preview',type=Path,help='board.json explicitly approved by the user for this version')
     p.add_argument('--review',type=Path)
     p.add_argument('--brief',action='store_true')
     p.add_argument('--platform-check',type=Path)

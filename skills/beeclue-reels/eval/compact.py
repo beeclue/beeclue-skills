@@ -17,6 +17,10 @@ class Test(unittest.TestCase):
     def call(self,name,*opts,ok=True):
         compact.save(self.root/'b.json',self.b)
         compact.save(self.root/'editorial.json',fixture(self.b))
+        if not any(x in opts for x in ('--preview','--plan','--approved-preview')) and name!='unapproved':
+            preview='preview-'+name
+            if not (self.root/preview).exists(): self.call(preview,'--preview')
+            opts=(*opts,'--approved-preview',self.root/preview/'board.json')
         r=subprocess.run([sys.executable,'-B',scripts/'compact.py',self.root/'b.json',self.root/name,*opts],capture_output=True,text=True)
         self.assertEqual(r.returncode==0,ok,r.stdout+r.stderr)
         return json.loads(r.stdout)
@@ -25,6 +29,20 @@ class Test(unittest.TestCase):
             subprocess.run(['ffmpeg','-v','error','-nostdin','-n',*args],cwd=self.root,check=True)
         ff('-f','lavfi','-i','testsrc2=s=270x480:r=30:d=2','-c:v','libx264','proof.mp4')
         ff('-f','lavfi','-i','sine=f=333:d=1.5','a.wav')
+    def test_board(self):
+        self.media()
+        self.assertIn('approval',self.call('unapproved',ok=False)['error'])
+        self.assertEqual(self.call('proof','--preview')['frames'],10)
+        directory=self.root/'proof'
+        proof=directory/'board.json'
+        data=json.loads(proof.read_text())
+        self.assertEqual(len(set(data['times'])),10)
+        self.assertFalse((directory/'counter.mp4').exists())
+        self.b['hook']='changed'
+        self.assertIn('Preview changed',self.call('stale','--approved-preview',proof,ok=False)['error'])
+        self.b['hook']='Check the dial'
+        (directory/'board.png').write_bytes(b'changed')
+        self.assertIn('Preview changed',self.call('tamper','--approved-preview',proof,ok=False)['error'])
     def test_import(self):
         self.media()
         self.b.update(music='a.wav',outro='proof.mp4',scenes=[dict(seconds=2,line='Kitna scroll karna padega?',subtitle='Kitna scroll?',audio='a.wav',fx=[[.1,'swish'],[.7,'ping']])])

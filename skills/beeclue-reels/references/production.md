@@ -1,6 +1,6 @@
 # Production checks
 
-Check [language, voice compatibility and rendered glyphs](language.md) before locking narration and again at export.
+Choose the renderer, create the [ten-frame board](approval.md) and obtain explicit user approval before production. Check [language, voice compatibility and rendered glyphs](language.md) before locking narration and again at export.
 
 Complete [editorial review](editorial.md) before any speech or render. Run [voice selection](voice.md) before synthetic speech or cast reuse.
 

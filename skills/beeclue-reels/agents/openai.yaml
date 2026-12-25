@@ -1,4 +1,4 @@
 interface:
   display_name: "Beeclue Reels"
   short_description: "Plan, cast and verify Reels, Shorts and TikTok videos"
-  default_prompt: "Use $beeclue-reels to review my brand brief, compare three opening ideas and plan a timed vertical story."
+  default_prompt: "Use $beeclue-reels to confirm my project, ask what is missing and show one ten-frame preview before production."

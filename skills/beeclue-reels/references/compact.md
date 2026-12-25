@@ -1,6 +1,6 @@
 # Local production
 
-Use the smallest input that expresses the idea. Keep each project's reel.json, trusted local assets and private .reel-cache outside public repositories. Start with [the example](../templates/reel.json). The CLI uses Python 3.9+, FFmpeg and ffprobe. For generated visuals supply Node, HF_BIN pointing to installed HyperFrames and a local GSAP file. Run from the skill directory with absolute paths.
+Use the smallest input that expresses the idea. Keep each project's reel.json, trusted local assets and private .reel-cache outside public repositories. Start with [the example](../templates/reel.json). The CLI uses Python 3.9+, Pillow, FFmpeg and ffprobe. For generated visuals supply Node, HF_BIN pointing to installed HyperFrames and a local GSAP file. Run from the skill directory with absolute paths.
 
 Choose tier (simple, animated, premium, showcase) and set educational to true for lessons. Complete the [editorial review](editorial.md) before preview or production. Plan alone is available without review. Add --review PATH when using a separate review file.
 
@@ -9,9 +9,10 @@ Choose tier (simple, animated, premium, showcase) and set educational to true fo
     # Complete the new draft in the project before checking it.
     python3 -B scripts/editorial.py check "$SPEC"
     python3 -B scripts/compact.py "$SPEC" "$PROOF" --preview
-    python3 -B scripts/compact.py "$SPEC" "$CUT" --brief
+    # STOP. Show the board and wait for explicit approval before running the next command.
+    python3 -B scripts/compact.py "$SPEC" "$CUT" --approved-preview "$PROOF/board.json" --brief
 
-Each destination must be new. Plan validates and chooses the renderer. Preview checks HyperFrames and snapshots three beats without speech. Full builds run independently. Pass --platform-check /path/to/trusted/check.py for the FFmpeg skill's Reels check. Respect required project checks. Never execute untrusted compositions. Review local assets for remote references. Never send a private brief to a provider.
+Each destination must be new. Plan validates and chooses the renderer. Preview samples ten frames without speech and writes board.png and board.json. See [approval](approval.md). Optional preview_times is a sorted array of ten story timestamps in seconds, or nine when an outro is attached. Use a new output path for each build. Pass --platform-check /path/to/trusted/check.py for the FFmpeg skill's Reels check. Respect required project checks. Never execute untrusted compositions. Review local assets for remote references. Never send a private brief to a provider.
 
 ## Creative choices
 

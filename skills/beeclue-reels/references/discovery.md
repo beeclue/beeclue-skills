@@ -1,5 +1,15 @@
 # Build the customer's blueprint
 
+## Establish a project boundary first
+
+Treat the message invoking this skill as the earliest permitted chat input. Ignore all earlier turns, other conversations and remembered preferences, even in the same workspace. Never infer a business from an account name, a folder, a sample, or the installed skill. If an invocation says “continue” without a confirmed project, ask which project and what to continue. Ask for a project name or stable ID, private project root and whether this is new or returning. Confirm any existing profile belongs to that project and ask before adopting existing data on first use. Never search across customers. A different project restarts intake.
+
+For a new project ask in short rounds until the facts needed for the requested deliverable are known. Use explicit answers given with this invocation. For returning work load only the confirmed project profile and approved project records. Ask what changed and resolve contradictions. Do not ask users to repeat confirmed facts. A link, asset or factual claim supplied before first invocation must be explicitly supplied again or authorized as project material. Do not pass prior context into delegated work.
+
+Save answers progressively in <confirmed root>/blueprint/profile.md using the profile template. Record project ID and root, sources, confirmed answers, defaults, open questions and last update. Store Reel-specific answers, script, renderer rationale and preview decisions in the Reel folder. Never save a whole conversation, credentials or one-time permissions as standing preferences. If persistence is unavailable, report that and ask where to save. Present a short intake summary for confirmation before research or design. Unknown facts stay open. Hindi speech, English graphics and Roman Hinglish subtitles are skill defaults, not inferred project facts. If a project language is confirmed, use it. Respect explicit changes for this Reel without rewriting standing preferences.
+
+## Questions
+
 Review the supplied brief, website or brand kit as authorized. Separate evidence, suggestions and open questions. Ask in short rounds, skipping answered questions. Allow customers to defer nonessential choices.
 
 1. Who are you trying to reach, what do you offer them and what should viewers do after watching? Clarify location, language, primary objective and success measure.

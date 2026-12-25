@@ -1,4 +1,6 @@
-# Beeclue Reels v1.8.1
+# Beeclue Reels v1.8.2
+
+Start with [project intake](references/discovery.md). Default to Hindi narration, English visuals and Roman Hinglish subtitles. Choose the renderer and show [one ten-frame preview](references/approval.md) before production. Compact builds now require Pillow and --approved-preview after explicit approval.
 
 Build a customer-specific blueprint, pitch or produce a vertical story, inspect a cut or plan an experiment. Read [the workflow](SKILL.md). Only the requested stages run. Customer content stays in the active project.
 

@@ -18,3 +18,5 @@ console.log('PASS',all.length,'routes, unavailable tools, conditions and overrid
 assert.equal(choose({format:'macro',opening:'comparison'},all).engine,'hyperframes');
 assert.equal(choose({format:'comparison',opening:'macro'},all).engine,'blender-cycles');
 assert.equal(choose({format:'macro',openingFormats:['macro','cut']},['ffmpeg']).engine,'ffmpeg');
+assert.equal(choose({format:'comparison',opening:'comparison',sceneFormats:['cut','footage'],payoffFormat:'screen'},all).engine,'ffmpeg');
+assert.equal(choose({format:'comparison',opening:'comparison',sceneFormats:['html','svg'],payoffFormat:'type'},all).engine,'hyperframes');

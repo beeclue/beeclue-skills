@@ -1,6 +1,6 @@
 # Casting each new Reel
 
-Before production, use the producer's Python and exported environment. Run `python3 scripts/voice_gate.py` with --role per speaker and --require ENV_NAME for additional required credentials. Discovery exits 1 while waiting for choices. Report missing names only. Never print or store secrets. For supplied audio or silence use --mode recording or silent and skip synthetic casting.
+Before any synthetic take or audition confirm the current [preview approval](approval.md). Before production, use the producer's Python and exported environment. Run `python3 scripts/voice_gate.py` with --role per speaker and --require ENV_NAME for additional required credentials. Discovery exits 1 while waiting for choices. Report missing names only. Never print or store secrets. For supplied audio or silence use --mode recording or silent and skip synthetic casting.
 
 For Hindi also check [IndicF5](indicf5.md) with the separate interpreter. Show setup status and the authorized-reference option before casting. Respect explicit provider selection. Never infer consent.
 

@@ -3,7 +3,7 @@
   "tier": "animated",
   "slug": "one-step",
   "format": "comparison",
-  "engine": "hyperframes",
+  "engine": "auto",
   "fps": 60,
   "hook": "Which path is shorter?",
   "goal": "vote",

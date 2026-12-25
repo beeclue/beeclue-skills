@@ -1,6 +1,6 @@
 # Separate speech, visual copy and subtitles
 
-Apply these defaults to new scripts, revisions and exports. Explicit user instructions override only the requested layer. A request for Hindi or Punjabi alone selects the spoken language. It does not request a different alphabet or a translated interface.
+Default spoken language to Hindi, including for English-language requests that do not specify the narration language. An explicit brief or confirmed active project language overrides the default. Keep silent requests silent. Apply these defaults to new scripts, revisions and exports. Explicit user instructions override only the requested layer. A request for Hindi or Punjabi alone selects the spoken language. It does not request a different alphabet or a translated interface.
 
 - Narrate in the requested language. Write Hindi dialogue in Roman letters for the script and synthesis. Keep the spoken delivery natural. Preserve voice choice and pronunciation review.
 - Use English for all visual copy, including hooks, titles, labels, diagrams, UI mockups, countdowns, quizzes, calls to action, covers and end cards. Keep production notes and headings in English. Preserve literal URLs, names and existing brand marks.
