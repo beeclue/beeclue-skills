@@ -1,5 +1,16 @@
 # Changes
 
+## 1.7.0
+Add local Kokoro and per-title provider selection. Missing keys suggest Kokoro. Every voice requires a choice.
+
+Prioritize viewer understanding and creative craft. Add six comprehension checks, evidence-based editorial scoring, educational beat mapping and advisory budget ranges. Compact preview and production, standalone takes and auditions require a current review.
+
+## 1.6.1
+Short handoffs, optional current-turn metering, configurable per-build USD accounting, credit and cache tracking, forecast and review reconciliation. Decode the outro audio before mixing.
+
+## 1.6.0
+Compact scene manifests, local motion components, reusable sound and voice processing, selective context, concise review reports, optional per-call token accounting and a separate opt-in Instagram adapter.
+
 ## 1.5.1
 Separate brand style from story continuity. Check for repeated concepts across new topics and batches. Replace niche onboarding examples with general prompts.
 

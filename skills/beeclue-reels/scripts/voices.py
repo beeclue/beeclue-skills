@@ -66,6 +66,9 @@ def estimate(text, rate, price, remaining):
 
 def run(a):
     if a.action=='list':
+        if a.engine=='kokoro':
+            from kokoro_local import catalog
+            return catalog()
         return discover()
     text = a.text.read_text() if a.text else ''
     if a.action=='estimate':
@@ -82,10 +85,24 @@ def run(a):
         raise ValueError('Use a fresh .wav and sidecar path')
     if not shutil.which('ffmpeg') or not a.out.parent.is_dir():
         raise ValueError('Check FFmpeg and output directory')
+    if a.action in ('take','audition'):
+        from editorial import verify
+        if not a.spec: raise ValueError('Production takes require --spec and editorial review')
+        spec=json.loads(a.spec.read_text())
+        verify(spec,a.review or a.spec.with_name('editorial.json'))
+        if a.reel!=spec['slug'] or not any(s.get('role','narrator')==a.role and (text.strip()==s.get('line','').strip() or (a.action=='audition' and text.strip() in s.get('line',''))) for s in spec['scenes']):
+            raise ValueError('Take must match the reviewed title, role and line')
+    if spec.get('speech') and spec['speech']!=a.engine:
+        raise ValueError('Provider differs from reviewed brief')
     meta = dict(reel=a.reel, role=a.role, voice=a.voice, action=a.action, engine=a.engine)
     with tempfile.TemporaryDirectory() as folder:
         src = Path(folder)/'source.wav'
-        if a.engine=='piper':
+        if a.engine=='kokoro':
+            if not a.approve_local_once or not a.license_reviewed:
+                raise ValueError('Require explicit local approval and model licence review')
+            from kokoro_local import speak
+            meta.update(language=speak(text,a.voice,src),alignment_required=True)
+        elif a.engine=='piper':
             model = Path(a.voice).resolve()
             if not a.approve_local_once or not a.license_reviewed:
                 raise ValueError('Require manual local override and model licence review')
@@ -124,7 +141,7 @@ def run(a):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('action',choices=['list','estimate','audition','take'])
-    p.add_argument('--engine',choices=['elevenlabs','piper'],default='elevenlabs')
+    p.add_argument('--engine',choices=['elevenlabs','piper','kokoro'],required=True)
     for k in ('voice','model','reel','role'):
         p.add_argument('--'+k)
     for k in ('text','out'):
@@ -135,7 +152,11 @@ def main():
         p.add_argument('--'+k,type=int)
     for k in ('account','approve-cloud-once','approve-local-once','license-reviewed'):
         p.add_argument('--'+k,action='store_true')
+    p.add_argument('--spec',type=Path)
+    p.add_argument('--review',type=Path)
     a=p.parse_args()
+    if a.engine=='kokoro' and a.action=='estimate':
+        p.error('Kokoro is local. No provider credits.')
     if a.engine=='piper' and a.action in ('list','estimate'):
         p.error('Piper requires installed files. No cloud discovery or pricing.')
     try:

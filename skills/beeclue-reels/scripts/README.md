@@ -1,4 +1,5 @@
 # Local commands
+Complete [editorial review](../references/editorial.md) before speech or rendering, including external tools. Provide --spec "$SPEC" to voices.py for takes and auditions.
 
 For Remotion and automatic routing follow the [motion workflow](../references/motion.md). These shell commands below cover existing HyperFrames projects.
 
@@ -7,7 +8,7 @@ Run from the skill folder with absolute project paths and a new output directory
 ```sh
 export HF_BIN=/absolute/path/to/hyperframes
 sh scripts/check_env.sh --render
-sh scripts/render.sh "$PROJECT" "$OUT/master.mp4" 60
+REEL_SPEC="$SPEC" sh scripts/render.sh "$PROJECT" "$OUT/master.mp4" 60
 python3 scripts/captions.py "$PROJECT/words.json" --out "$OUT/subs.srt"
 python3 scripts/captions.py "$OUT/subs.srt" --duration 78
 python3 scripts/qc.py "$OUT/master.mp4" --fps 60 --duration 78 > "$OUT/qc.json"
@@ -31,10 +32,10 @@ Run [voice selection](../references/voice.md) before speech synthesis. The first
 
 ```sh
 python3 scripts/voice_gate.py --role host --role guest
-python3 scripts/voice_gate.py --role host --role guest --voice host="$HOST_ID" --voice guest="$GUEST_ID"
+python3 scripts/voice_gate.py --mode elevenlabs --role host --role guest --voice host="$HOST_ID" --voice guest="$GUEST_ID"
 python3 scripts/voice_gate.py --mode silent
 # Only after explicit local approval for this Reel, using an installed macOS voice
-python3 scripts/voice_gate.py --mode local --approve-local-once --voice narrator="$LOCAL_VOICE" --say script.txt narration.aiff
+python3 scripts/voice_gate.py --mode local --approve-local-once --voice narrator="$LOCAL_VOICE" --spec "$SPEC" --say script.txt narration.aiff
 ```
 For a combined dependency and casting check run sh scripts/check_env.sh --render --voice followed by the same voice arguments.
 
@@ -43,3 +44,10 @@ See [studio commands](../references/studio.md) for casting, production checks an
 ## Per-Reel choice
 
 Run node templates/motion/choose.mjs --list from the skill root, then pass a selection JSON instead of --list. See [renderer selection](../references/renderers.md). The legacy check_env.sh --render flag checks HyperFrames only.
+
+Use a Python environment with kokoro_onnx and NumPy. Set KOKORO_MODEL and KOKORO_VOICES to the ONNX and voice bank paths or install kokoro-v1.0.onnx and voices-v1.0.bin under ~/.faceless-shorts/kokoro. Follow [casting](../references/voice.md) before using the chosen ID.
+
+```sh
+python3 scripts/voices.py list --engine kokoro
+python3 scripts/voice_gate.py --mode kokoro --approve-local-once --voice narrator="$CHOSEN_ID"
+```

@@ -1,6 +1,6 @@
 # Production checks
 
-Run [voice selection](voice.md) before synthetic speech or cast reuse.
+Complete [editorial review](editorial.md) before any speech or render. Run [voice selection](voice.md) before synthetic speech or cast reuse.
 
 1. Select one customer problem and one observable change. Show the problem immediately. Give every shot a purpose. Label simulations and verify claims.
 2. Plan the shots against the final narration or music. Note the time range, action, expression, camera, focus, lighting and sound cue. Preserve supplied speech timing. Use real word timings for spoken captions.

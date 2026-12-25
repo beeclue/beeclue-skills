@@ -14,6 +14,7 @@ import wave
 S=Path(__file__).resolve().parents[1]/'scripts'
 sys.path.insert(0,str(S))
 import voices
+from editorial_test import fixture
 import editor
 import delivery
 
@@ -26,7 +27,10 @@ class Studio(unittest.TestCase):
         self.text=self.d/'line.txt'
         self.text.write_text('Hello there')
         self.out=self.d/'line.wav'
-        self.args=['audition','--text',str(self.text),'--out',str(self.out),
+        spec=dict(slug='test',scenes=[dict(line='Hello there',role='host')])
+        (self.d/'reel.json').write_text(json.dumps(spec))
+        (self.d/'editorial.json').write_text(json.dumps(fixture(spec)))
+        self.args=['audition','--engine','elevenlabs','--spec',str(self.d/'reel.json'),'--text',str(self.text),'--out',str(self.out),
                    '--reel','test','--role','host','--voice','demo','--model','example',
                    '--rate','1','--remaining','50','--max-credits','20']
 

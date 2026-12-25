@@ -1,0 +1,43 @@
+{
+  "educational": false,
+  "tier": "animated",
+  "slug": "one-step",
+  "format": "comparison",
+  "engine": "hyperframes",
+  "fps": 60,
+  "hook": "Which path is shorter?",
+  "goal": "vote",
+  "fresh": "Use two routes drawn as a maze instead of a race.",
+  "gsap": "gsap.min.js",
+  "cover": 1,
+  "speech": "silent",
+  "scenes": [
+    {
+      "seconds": 2,
+      "title": "Pick a route",
+      "sub": "A or B?",
+      "motion": "drop",
+      "camera": "push",
+      "fx": [
+        [
+          0.4,
+          "thump"
+        ]
+      ]
+    },
+    {
+      "seconds": 2.8,
+      "title": "Fewer turns",
+      "sub": "Comment A or B",
+      "paper": "#DFF9ED",
+      "motion": "slide",
+      "transition": "wipe",
+      "fx": [
+        [
+          0.2,
+          "ping"
+        ]
+      ]
+    }
+  ]
+}

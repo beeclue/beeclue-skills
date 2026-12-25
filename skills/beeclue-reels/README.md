@@ -1,8 +1,12 @@
-# Beeclue Reels v1.5.1
+# Beeclue Reels v1.7.0
 
 Build a customer-specific blueprint, pitch or produce a vertical story, inspect a cut or plan an experiment. Read [the workflow](SKILL.md). Only the requested stages run. Customer content stays in the active project.
 
 Choose tools per Reel using the [renderer guide](references/renderers.md) and [local selector](templates/motion/choose.mjs). Native applications use their own render pipelines.
+
+Start with [viewer understanding and editorial review](references/editorial.md). Use [compact production](references/compact.md) for reusable local builds. The [optional publishing adapter](references/instagram.md) runs separately.
+
+See [handoffs and USD cost reporting](references/budget.md) for concise production sessions.
 
 ## Try it
 
@@ -14,4 +18,4 @@ Choose tools per Reel using the [renderer guide](references/renderers.md) and [l
 
 For local use copy this entire directory into an agent skills root as beeclue-reels. Restart discovery if necessary. The GitHub installer retrieves the published revision only.
 
-See [commands](scripts/README.md) for local dependencies, inputs and limitations and [evaluations](eval/README.md) for testing. No renderer, media, customer data, paid service, publishing integration or model weights are bundled.
+See [commands](scripts/README.md) for local dependencies, inputs and limitations and [evaluations](eval/README.md) for testing. No renderer, media, customer data, paid service, credentials or model weights are bundled.

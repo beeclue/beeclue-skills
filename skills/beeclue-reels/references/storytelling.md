@@ -1,4 +1,5 @@
 # Build a timed causal chain
+For education use the six beats in [editorial review](editorial.md). Defer the second lesson. For other formats keep one observable change.
 Start from the recording when supplied. Otherwise write the final image first, then work backwards to the obstacle. Link beats with “because” and “therefore”. Cut a beat if the outcome survives its removal. Show the change under the same conditions. Keep one action for the viewer.
 
 Examples in seconds, including any brand time. Reserve the customer's actual ending first.

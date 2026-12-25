@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta charset="utf-8"><script src="gsap.js"></script>
+<style>
+FONT_RULE
+*{box-sizing:border-box}body{margin:0}#stage,section,main{width:1080px;height:1920px;position:absolute;overflow:hidden}
+main{padding:275px 156px 440px 86px;display:grid;grid-template-rows:232px 631px 182px;text-align:center;align-items:center;font-family:Local,Arial,sans-serif}
+h1,p{margin:0;line-height:1.06;overflow-wrap:anywhere}h1{font-size:99px}p{color:var(--accent);font-size:66px;font-weight:bold}
+main div{overflow:hidden}main div,img{width:100%;height:100%;object-fit:contain;min-width:0}
+</style></head><body><div id="stage" data-composition-id="compact" data-start="0" data-width="1080" data-height="1920" data-duration="LENGTH">SHOTS</div>
+<script>
+const tl=gsap.timeline({paused:true});window.__timelines={compact:tl};
+const motion={pop:{scale:.6,ease:'back.out(1.7)'},drop:{y:-88,ease:'bounce.out'},slide:{x:-430,ease:'power3.out'},zoom:{scale:1.5},hold:{},spin:{rotation:-90,scale:.5}};
+for(const scene of document.querySelectorAll('section')){
+ const {at,len,motion:m,camera,transition}=scene.dataset,t=+at,d=+len;
+ const main=scene.querySelector('main'),art=scene.querySelector('img')||scene.querySelector('h1');
+ gsap.set(scene,{visibility:'hidden'});
+ tl.set(scene,{visibility:'visible'},t).set(scene,{visibility:'hidden'},t+d);
+ const enter=(target,props,delay=0)=>tl.from(target,{...props,duration:Math.min(.48,d*.36),immediateRender:false},t+delay);
+ if(transition==='wipe'&&t)enter(art,{clipPath:'inset(0 100% 0 0)'});
+ if(transition==='fade'&&t)enter(art,{opacity:0});
+ if(m!=='hold')enter(art,motion[m]);
+ if(art.tagName==='IMG')enter(scene.querySelector('h1'),{y:-32});
+ enter(scene.querySelector('p'),{y:32,opacity:0},Math.min(.14,d*.1));
+ const shot={push:{scale:1.07},pull:{scale:.94},pan:{x:38},still:{}}[camera];
+ tl.to(main,{...shot,duration:d,ease:'none'},t);
+}
+</script></body></html>
